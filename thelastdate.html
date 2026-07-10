@@ -5,8 +5,50 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>The Last Date — A Nonprofit Matchmaking Initiative</title>
 <meta name="description" content="The Last Date is a nonprofit built to end the swipe. One blind match a month, matched on scent, voice, DNA, and more — until you marry.">
+<meta name="robots" content="index, follow">
+<meta name="theme-color" content="#12181B">
+<link rel="canonical" href="https://thelastdate.org/">
+
+<!-- Open Graph -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="The Last Date">
+<meta property="og:title" content="The Last Date — A Nonprofit Matchmaking Initiative">
+<meta property="og:description" content="Ending the swipe. One blind match a month, matched on scent, voice, DNA and more — until you marry. A nonprofit, not a subscription.">
+<meta property="og:url" content="https://thelastdate.org/">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="es_ES">
+<meta property="og:locale:alternate" content="fr_FR">
+<meta property="og:locale:alternate" content="pt_BR">
+<meta property="og:locale:alternate" content="ru_RU">
+<meta property="og:locale:alternate" content="he_IL">
+
+<!-- Twitter Card -->
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="The Last Date — A Nonprofit Matchmaking Initiative">
+<meta name="twitter:description" content="Ending the swipe. One blind match a month — until you marry. A nonprofit, not a subscription.">
+
 <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "NGO",
+  "name": "The Last Date",
+  "url": "https://thelastdate.org/",
+  "description": "A nonprofit matchmaking initiative that replaces swipe-based dating with a biometric and behavioural compatibility model, delivering one blind match per month until a member marries.",
+  "nonprofitStatus": "Nonprofit501c3",
+  "knowsLanguage": ["en", "es", "fr", "pt", "ru", "he"],
+  "sameAs": [
+    "https://get-out-now.org/",
+    "https://interfaith-sanctuary.org/",
+    "https://projectshreeram.org/",
+    "https://1in56million.org/",
+    "https://crypto-jews.org/"
+  ]
+}
+</script>
 <style>
   :root{
     --ink:#12181B;
@@ -45,6 +87,13 @@
   }
   a{color:inherit;}
   img{max-width:100%;display:block;}
+  .skip-link{
+    position:absolute; left:-999px; top:0; z-index:100;
+    background:var(--wax); color:var(--paper);
+    padding:10px 16px; border-radius:2px;
+    font-family:'IBM Plex Mono',monospace; font-size:0.8rem; text-decoration:none;
+  }
+  .skip-link:focus{left:12px; top:12px;}
   .wrap{max-width:1080px;margin:0 auto;padding:0 24px;}
   section{padding:96px 0;}
   @media(max-width:640px){ section{padding:64px 0;} }
@@ -332,6 +381,8 @@
 </head>
 <body>
 
+<a href="#main" class="skip-link" data-i18n="skip_link">Skip to content</a>
+
 <header>
   <nav class="wrap">
     <div class="logo">THE LAST <span>DATE</span></div>
@@ -352,6 +403,8 @@
     </div>
   </nav>
 </header>
+
+<main id="main">
 
 <section class="hero">
   <div class="wrap">
@@ -514,27 +567,27 @@
           <input type="hidden" name="_subject" value="New Applicant — Single Path — The Last Date">
           <input type="hidden" name="form_type" value="Single Applicant">
           <div class="field">
-            <label data-i18n="f_full_name">Full name</label>
-            <input type="text" name="full_name" required>
+            <label for="s_full_name" data-i18n="f_full_name">Full name</label>
+            <input id="s_full_name" type="text" name="full_name" autocomplete="name" required>
           </div>
           <div class="row2">
             <div class="field">
-              <label data-i18n="f_email">Email</label>
-              <input type="email" name="email" required>
+              <label for="s_email" data-i18n="f_email">Email</label>
+              <input id="s_email" type="email" name="email" autocomplete="email" required>
             </div>
             <div class="field">
-              <label data-i18n="f_age">Age</label>
-              <input type="number" name="age" min="18" max="120" required>
+              <label for="s_age" data-i18n="f_age">Age</label>
+              <input id="s_age" type="number" name="age" min="18" max="120" required>
             </div>
           </div>
           <div class="row2">
             <div class="field">
-              <label data-i18n="f_gender">Gender</label>
-              <input type="text" name="gender" required>
+              <label for="s_gender" data-i18n="f_gender">Gender</label>
+              <input id="s_gender" type="text" name="gender" required>
             </div>
             <div class="field">
-              <label data-i18n="f_looking_for">Looking for</label>
-              <select name="looking_for" required>
+              <label for="s_looking_for" data-i18n="f_looking_for">Looking for</label>
+              <select id="s_looking_for" name="looking_for" required>
                 <option value="" disabled selected data-i18n="f_select_one">Select one</option>
                 <option value="Man" data-i18n="f_look_man">Man</option>
                 <option value="Woman" data-i18n="f_look_woman">Woman</option>
@@ -543,8 +596,8 @@
             </div>
           </div>
           <div class="field">
-            <label data-i18n="f_religious">Religious preference for matching</label>
-            <select name="religious_preference">
+            <label for="s_religious" data-i18n="f_religious">Religious preference for matching</label>
+            <select id="s_religious" name="religious_preference">
               <option value="No preference" data-i18n="f_rel_none">No preference</option>
               <option value="Match within my faith" data-i18n="f_rel_faith">Match within my faith</option>
               <option value="Prefer not to say" data-i18n="f_rel_prefer_not">Prefer not to say</option>
@@ -552,15 +605,15 @@
             </select>
           </div>
           <div class="field">
-            <label data-i18n="f_city">City / region</label>
-            <input type="text" name="city_region" required>
+            <label for="s_city" data-i18n="f_city">City / region</label>
+            <input id="s_city" type="text" name="city_region" autocomplete="address-level2" required>
           </div>
           <div class="field">
-            <label data-i18n="f_about">A little about you</label>
-            <textarea name="about" data-i18n-placeholder="f_about_placeholder" placeholder="What are you like, and who are you hoping to meet?"></textarea>
+            <label for="s_about" data-i18n="f_about">A little about you</label>
+            <textarea id="s_about" name="about" data-i18n-placeholder="f_about_placeholder" placeholder="What are you like, and who are you hoping to meet?"></textarea>
           </div>
           <button type="submit" class="submit-btn" data-i18n="btn_single">Request my kit</button>
-          <div class="toast" id="single-toast" data-i18n="toast_single">Received — check your inbox for kit shipping details.</div>
+          <div class="toast" id="single-toast" role="status" aria-live="polite" data-i18n="toast_single">Received — check your inbox for kit shipping details.</div>
         </form>
       </div>
 
@@ -578,40 +631,40 @@
           <input type="hidden" name="_subject" value="New Applicant — Verified Couple Program — The Last Date">
           <input type="hidden" name="form_type" value="Verified Couple">
           <div class="field">
-            <label data-i18n="f_your_name">Your full name</label>
-            <input type="text" name="your_name" required>
+            <label for="c_your_name" data-i18n="f_your_name">Your full name</label>
+            <input id="c_your_name" type="text" name="your_name" autocomplete="name" required>
           </div>
           <div class="field">
-            <label data-i18n="f_email">Your email</label>
-            <input type="email" name="email" required>
+            <label for="c_email" data-i18n="f_email">Your email</label>
+            <input id="c_email" type="email" name="email" autocomplete="email" required>
           </div>
           <div class="row2">
             <div class="field">
-              <label data-i18n="f_spouse_name">Spouse's full name</label>
-              <input type="text" name="spouse_name" required>
+              <label for="c_spouse_name" data-i18n="f_spouse_name">Spouse's full name</label>
+              <input id="c_spouse_name" type="text" name="spouse_name" required>
             </div>
             <div class="field">
-              <label data-i18n="f_wedding_date">Wedding date</label>
-              <input type="date" name="wedding_date" required>
+              <label for="c_wedding_date" data-i18n="f_wedding_date">Wedding date</label>
+              <input id="c_wedding_date" type="date" name="wedding_date" required>
             </div>
           </div>
           <div class="row2">
             <div class="field">
-              <label data-i18n="f_years_married">Years married</label>
-              <input type="number" name="years_married" min="0" required>
+              <label for="c_years_married" data-i18n="f_years_married">Years married</label>
+              <input id="c_years_married" type="number" name="years_married" min="0" required>
             </div>
             <div class="field">
-              <label data-i18n="f_city">City / region</label>
-              <input type="text" name="city_region" required>
+              <label for="c_city" data-i18n="f_city">City / region</label>
+              <input id="c_city" type="text" name="city_region" autocomplete="address-level2" required>
             </div>
           </div>
           <div class="field">
-            <label data-i18n="f_couple_notes">What do you wish you'd known about compatibility before your wedding?</label>
-            <textarea name="couple_notes"></textarea>
+            <label for="c_notes" data-i18n="f_couple_notes">What do you wish you'd known about compatibility before your wedding?</label>
+            <textarea id="c_notes" name="couple_notes"></textarea>
           </div>
           <div class="field-note" data-i18n="couple_field_note">Your spouse will need to submit this same form separately — we'll follow up with both of you once we have both sides.</div>
           <button type="submit" class="submit-btn" data-i18n="btn_couple">Submit our data</button>
-          <div class="toast" id="couple-toast" data-i18n="toast_couple">Received — once your spouse submits their form too, we'll follow up with next steps.</div>
+          <div class="toast" id="couple-toast" role="status" aria-live="polite" data-i18n="toast_couple">Received — once your spouse submits their form too, we'll follow up with next steps.</div>
         </form>
       </div>
     </div>
@@ -630,23 +683,25 @@
       <input type="hidden" name="form_type" value="Contact">
       <div class="row2">
         <div class="field">
-          <label data-i18n="f_name">Name</label>
-          <input type="text" name="name" required>
+          <label for="k_name" data-i18n="f_name">Name</label>
+          <input id="k_name" type="text" name="name" autocomplete="name" required>
         </div>
         <div class="field">
-          <label data-i18n="f_email">Email</label>
-          <input type="email" name="email" required>
+          <label for="k_email" data-i18n="f_email">Email</label>
+          <input id="k_email" type="email" name="email" autocomplete="email" required>
         </div>
       </div>
       <div class="field">
-        <label data-i18n="f_message">Message</label>
-        <textarea name="message" required></textarea>
+        <label for="k_message" data-i18n="f_message">Message</label>
+        <textarea id="k_message" name="message" required></textarea>
       </div>
       <button type="submit" class="submit-btn" data-i18n="btn_contact">Send message</button>
-      <div class="toast" id="contact-toast" data-i18n="toast_contact">Sent — thank you, we'll be in touch.</div>
+      <div class="toast" id="contact-toast" role="status" aria-live="polite" data-i18n="toast_contact">Sent — thank you, we'll be in touch.</div>
     </form>
   </div>
 </section>
+
+</main>
 
 <footer>
   <div class="wrap">
@@ -667,6 +722,7 @@
   // ---------- Translations ----------
   const translations = {
     en: {
+      skip_link:"Skip to content",
       nav_mission:"Mission", nav_how:"How It Works", nav_manifest:"The Manifest", nav_contact:"Contact", nav_apply:"Apply",
       hero_eyebrow:"A Nonprofit Matchmaking Initiative",
       hero_h1:"The last dating profile you'll ever have to write.",
@@ -720,6 +776,7 @@
       footer_copyright:"The Last Date. A nonprofit matchmaking initiative.", footer_contact:"Contact us"
     },
     es: {
+      skip_link:"Saltar al contenido",
       nav_mission:"Misión", nav_how:"Cómo funciona", nav_manifest:"El manifiesto", nav_contact:"Contacto", nav_apply:"Postular",
       hero_eyebrow:"Una iniciativa de emparejamiento sin fines de lucro",
       hero_h1:"El último perfil de citas que tendrás que escribir.",
@@ -773,6 +830,7 @@
       footer_copyright:"The Last Date. Una iniciativa de emparejamiento sin fines de lucro.", footer_contact:"Contáctanos"
     },
     fr: {
+      skip_link:"Aller au contenu",
       nav_mission:"Mission", nav_how:"Comment ça marche", nav_manifest:"Le manifeste", nav_contact:"Contact", nav_apply:"Postuler",
       hero_eyebrow:"Une initiative de matchmaking à but non lucratif",
       hero_h1:"Le dernier profil de rencontre que vous aurez à écrire.",
@@ -826,6 +884,7 @@
       footer_copyright:"The Last Date. Une initiative de matchmaking à but non lucratif.", footer_contact:"Contactez-nous"
     },
     pt: {
+      skip_link:"Pular para o conteúdo",
       nav_mission:"Missão", nav_how:"Como funciona", nav_manifest:"O manifesto", nav_contact:"Contato", nav_apply:"Inscrever-se",
       hero_eyebrow:"Uma iniciativa de matchmaking sem fins lucrativos",
       hero_h1:"O último perfil de namoro que você precisará escrever.",
@@ -879,6 +938,7 @@
       footer_copyright:"The Last Date. Uma iniciativa de matchmaking sem fins lucrativos.", footer_contact:"Fale conosco"
     },
     ru: {
+      skip_link:"Перейти к содержимому",
       nav_mission:"Миссия", nav_how:"Как это работает", nav_manifest:"Манифест", nav_contact:"Контакты", nav_apply:"Подать заявку",
       hero_eyebrow:"Некоммерческая инициатива по подбору пар",
       hero_h1:"Последняя анкета знакомств, которую вам придётся написать.",
@@ -932,6 +992,7 @@
       footer_copyright:"The Last Date. Некоммерческая инициатива по подбору пар.", footer_contact:"Связаться с нами"
     },
     he: {
+      skip_link:"דלג לתוכן",
       nav_mission:"המשימה שלנו", nav_how:"איך זה עובד", nav_manifest:"המניפסט", nav_contact:"צור קשר", nav_apply:"הרשמה",
       hero_eyebrow:"יוזמת שידוכים ללא מטרות רווח",
       hero_h1:"פרופיל ההיכרויות האחרון שתצטרכו לכתוב אי פעם.",
