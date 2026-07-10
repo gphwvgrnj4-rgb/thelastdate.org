@@ -1,0 +1,1089 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Last Date — A Nonprofit Matchmaking Initiative</title>
+<meta name="description" content="The Last Date is a nonprofit built to end the swipe. One blind match a month, matched on scent, voice, DNA, and more — until you marry.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#12181B;
+    --ink-2:#1B2226;
+    --paper:#EDE8DE;
+    --paper-2:#E3DDCE;
+    --wax:#8C2F26;
+    --wax-light:#B5493C;
+    --brass:#B08D57;
+    --slate:#5C6570;
+    --line-dark: rgba(237,232,222,0.14);
+    --line-light: rgba(18,24,27,0.14);
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:var(--paper);
+    color:var(--ink);
+    font-family:'Inter',sans-serif;
+    font-size:16px;
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+  h1,h2,h3{
+    font-family:'Fraunces',serif;
+    font-weight:600;
+    margin:0;
+    letter-spacing:-0.01em;
+  }
+  .mono{
+    font-family:'IBM Plex Mono',monospace;
+    letter-spacing:0.08em;
+    text-transform:uppercase;
+    font-size:0.72rem;
+  }
+  a{color:inherit;}
+  img{max-width:100%;display:block;}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 24px;}
+  section{padding:96px 0;}
+  @media(max-width:640px){ section{padding:64px 0;} }
+
+  /* RTL support */
+  html[dir="rtl"] .mono{letter-spacing:0;}
+  html[dir="rtl"] .hero .eyebrow::before{order:2;}
+  html[dir="rtl"] .verify-note{border-left:none; border-right:2px solid var(--brass);}
+  html[dir="rtl"] .step .num, html[dir="rtl"] .card .id{direction:ltr; display:inline-block;}
+
+  /* NAV */
+  header{
+    position:sticky; top:0; z-index:50;
+    background:rgba(18,24,27,0.94);
+    backdrop-filter:blur(6px);
+    border-bottom:1px solid var(--line-dark);
+  }
+  nav.wrap{
+    display:flex; align-items:center; justify-content:space-between;
+    padding-top:18px; padding-bottom:18px;
+    gap:16px;
+  }
+  .logo{
+    font-family:'Fraunces',serif;
+    color:var(--paper);
+    font-size:1.15rem;
+    font-weight:600;
+    letter-spacing:-0.01em;
+    white-space:nowrap;
+  }
+  .logo span{color:var(--wax-light);}
+  .navlinks{display:flex; gap:22px; align-items:center;}
+  .navlinks a{
+    color:var(--paper);
+    text-decoration:none;
+    font-family:'IBM Plex Mono',monospace;
+    font-size:0.72rem;
+    letter-spacing:0.08em;
+    text-transform:uppercase;
+    opacity:0.8;
+    transition:opacity .2s;
+  }
+  .navlinks a:hover{opacity:1;}
+  .navlinks a.btn{
+    background:var(--wax);
+    color:var(--paper);
+    padding:9px 16px;
+    border-radius:2px;
+    opacity:1;
+  }
+  @media(max-width:780px){ .navlinks a:not(.btn):not(.lang-label){display:none;} }
+  #lang-select{
+    background:var(--ink-2);
+    color:var(--paper);
+    border:1px solid var(--line-dark);
+    font-family:'IBM Plex Mono',monospace;
+    font-size:0.7rem;
+    letter-spacing:0.05em;
+    text-transform:uppercase;
+    padding:7px 8px;
+    border-radius:2px;
+    cursor:pointer;
+  }
+  #lang-select:focus{outline:none; border-color:var(--brass);}
+
+  /* HERO */
+  .hero{
+    background:
+      radial-gradient(ellipse at 20% -10%, rgba(140,47,38,0.25), transparent 55%),
+      var(--ink);
+    color:var(--paper);
+    padding:120px 0 100px;
+    position:relative;
+    overflow:hidden;
+    border-bottom:1px solid var(--line-dark);
+  }
+  .hero .eyebrow{
+    color:var(--brass);
+    margin-bottom:22px;
+    display:flex; align-items:center; gap:12px;
+  }
+  .hero .eyebrow::before{
+    content:"";
+    width:26px; height:1px; background:var(--brass);
+    display:inline-block;
+  }
+  .hero h1{
+    font-size:clamp(2.3rem, 5.4vw, 4.1rem);
+    line-height:1.04;
+    max-width:16ch;
+  }
+  .hero p.sub{
+    max-width:46ch;
+    margin-top:26px;
+    font-size:1.08rem;
+    color:rgba(237,232,222,0.78);
+  }
+  .hero .ctas{margin-top:40px; display:flex; gap:14px; flex-wrap:wrap;}
+  .btn-primary, .btn-secondary{
+    font-family:'IBM Plex Mono',monospace;
+    font-size:0.75rem;
+    letter-spacing:0.06em;
+    text-transform:uppercase;
+    text-decoration:none;
+    padding:15px 24px;
+    border-radius:2px;
+    display:inline-block;
+    transition:transform .15s ease, background .2s ease;
+  }
+  .btn-primary{background:var(--wax); color:var(--paper);}
+  .btn-primary:hover{background:var(--wax-light); transform:translateY(-1px);}
+  .btn-secondary{background:transparent; color:var(--paper); border:1px solid var(--line-dark);}
+  .btn-secondary:hover{border-color:var(--brass); color:var(--brass);}
+
+  .hero .stampline{
+    margin-top:64px;
+    display:flex; gap:36px; flex-wrap:wrap;
+    border-top:1px solid var(--line-dark);
+    padding-top:24px;
+    color:rgba(237,232,222,0.55);
+  }
+  .hero .stampline div b{color:var(--paper); display:block; font-family:'Fraunces',serif; font-size:1.3rem; font-weight:600;}
+
+  /* MISSION */
+  .mission{background:var(--paper);}
+  .mission-grid{display:grid; grid-template-columns:0.9fr 1.4fr; gap:60px;}
+  @media(max-width:760px){ .mission-grid{grid-template-columns:1fr;} }
+  .mission .eyebrow{color:var(--wax); margin-bottom:14px;}
+  .mission h2{font-size:clamp(1.8rem,3.4vw,2.5rem); max-width:14ch;}
+  .mission-copy p{font-size:1.05rem; color:#2b3235;}
+  .mission-copy p + p{margin-top:18px;}
+
+  /* HOW IT WORKS */
+  .how{background:var(--ink-2); color:var(--paper); border-top:1px solid var(--line-dark); border-bottom:1px solid var(--line-dark);}
+  .how .eyebrow{color:var(--brass); margin-bottom:14px;}
+  .how h2{font-size:clamp(1.8rem,3.4vw,2.5rem); color:var(--paper); max-width:18ch; margin-bottom:56px;}
+  .steps{display:grid; grid-template-columns:repeat(5,1fr); gap:0; border-top:1px solid var(--line-dark);}
+  @media(max-width:900px){ .steps{grid-template-columns:1fr; } }
+  .step{
+    padding:28px 22px;
+    border-right:1px solid var(--line-dark);
+    border-bottom:1px solid var(--line-dark);
+  }
+  .steps .step:last-child{border-right:none;}
+  @media(max-width:900px){ .step{border-right:none;} }
+  .step .num{font-family:'IBM Plex Mono',monospace; color:var(--wax-light); font-size:0.8rem; margin-bottom:14px; display:block;}
+  .step h3{font-size:1.05rem; color:var(--paper); margin-bottom:8px; font-weight:500;}
+  .step p{font-size:0.9rem; color:rgba(237,232,222,0.65); margin:0;}
+
+  /* MANIFEST */
+  .manifest{background:var(--paper);}
+  .manifest .eyebrow{color:var(--wax);}
+  .manifest-head{max-width:640px; margin-bottom:56px;}
+  .manifest-head h2{font-size:clamp(1.8rem,3.4vw,2.5rem); margin-top:14px;}
+  .manifest-head p{margin-top:18px; color:var(--slate); font-size:1.02rem;}
+  .cards{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    border-top:1px solid var(--line-light);
+    border-left:1px solid var(--line-light);
+  }
+  @media(max-width:900px){ .cards{grid-template-columns:repeat(2,1fr);} }
+  @media(max-width:600px){ .cards{grid-template-columns:1fr;} }
+  .card{
+    border-right:1px solid var(--line-light);
+    border-bottom:1px solid var(--line-light);
+    padding:26px 24px;
+    min-height:168px;
+    background:var(--paper);
+    transition:background .2s ease;
+  }
+  .card:hover{background:var(--paper-2);}
+  .card .id{font-family:'IBM Plex Mono',monospace; font-size:0.7rem; color:var(--wax); letter-spacing:0.1em;}
+  .card h4{font-family:'Fraunces',serif; font-weight:600; font-size:1.05rem; margin:10px 0 8px;}
+  .card p{font-size:0.87rem; color:var(--slate); margin:0;}
+
+  /* JOIN */
+  .join{background:var(--ink); color:var(--paper);}
+  .join-head{max-width:640px; margin:0 auto 56px; text-align:center;}
+  .join-head .eyebrow{color:var(--brass); justify-content:center;}
+  .join-head h2{font-size:clamp(1.9rem,3.6vw,2.6rem); margin-top:14px;}
+  .join-head p{margin-top:16px; color:rgba(237,232,222,0.7);}
+  .paths{display:grid; grid-template-columns:1fr 1fr; gap:2px; background:var(--line-dark); border:1px solid var(--line-dark);}
+  @media(max-width:800px){ .paths{grid-template-columns:1fr;} }
+  .path{background:var(--ink-2); padding:40px 34px;}
+  .path .tag{color:var(--wax-light); margin-bottom:10px;}
+  .path h3{font-size:1.5rem; color:var(--paper); margin-bottom:14px;}
+  .path p.desc{color:rgba(237,232,222,0.68); font-size:0.94rem; margin-bottom:28px;}
+  .verify-note{
+    margin-top:22px; padding:16px 18px;
+    border-left:2px solid var(--brass);
+    background:rgba(176,141,87,0.08);
+    font-size:0.85rem;
+    color:rgba(237,232,222,0.75);
+  }
+  .verify-note b{color:var(--brass); font-family:'IBM Plex Mono',monospace; font-size:0.7rem; letter-spacing:0.06em; text-transform:uppercase; display:block; margin-bottom:8px;}
+
+  form{display:flex; flex-direction:column; gap:14px;}
+  .field label{
+    display:block; font-family:'IBM Plex Mono',monospace; font-size:0.68rem;
+    letter-spacing:0.08em; text-transform:uppercase; color:rgba(237,232,222,0.55);
+    margin-bottom:6px;
+  }
+  .field input, .field select, .field textarea{
+    width:100%;
+    background:var(--ink);
+    border:1px solid var(--line-dark);
+    color:var(--paper);
+    padding:11px 12px;
+    font-family:'Inter',sans-serif;
+    font-size:0.92rem;
+    border-radius:2px;
+  }
+  .field input:focus, .field select:focus, .field textarea:focus{
+    outline:none; border-color:var(--brass);
+  }
+  .field textarea{resize:vertical; min-height:80px;}
+  .row2{display:grid; grid-template-columns:1fr 1fr; gap:14px;}
+  @media(max-width:480px){ .row2{grid-template-columns:1fr;} }
+  .submit-btn{
+    margin-top:6px;
+    background:var(--wax);
+    color:var(--paper);
+    border:none;
+    padding:14px 20px;
+    font-family:'IBM Plex Mono',monospace;
+    font-size:0.75rem;
+    letter-spacing:0.06em;
+    text-transform:uppercase;
+    border-radius:2px;
+    cursor:pointer;
+    transition:background .2s ease;
+  }
+  .submit-btn:hover{background:var(--wax-light);}
+  .field-note{font-size:0.78rem; color:rgba(237,232,222,0.45); margin-top:-4px;}
+
+  /* CONTACT */
+  .contact{background:var(--paper);}
+  .contact-grid{display:grid; grid-template-columns:0.8fr 1.2fr; gap:60px;}
+  @media(max-width:760px){ .contact-grid{grid-template-columns:1fr;} }
+  .contact .eyebrow{color:var(--wax);}
+  .contact h2{font-size:clamp(1.8rem,3.4vw,2.4rem); margin-top:14px; max-width:14ch;}
+  .contact-copy p{color:var(--slate); margin-top:16px; font-size:1rem;}
+  .contact-form .field input, .contact-form .field textarea{
+    background:#fff;
+    border:1px solid var(--line-light);
+    color:var(--ink);
+  }
+  .contact-form .field label{color:var(--slate);}
+  .contact-form .submit-btn{background:var(--ink);}
+  .contact-form .submit-btn:hover{background:#2a3236;}
+
+  /* FOOTER */
+  footer{background:var(--ink); color:rgba(237,232,222,0.6); border-top:1px solid var(--line-dark);}
+  .foot-top{
+    display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:20px;
+    padding:36px 0; border-bottom:1px solid var(--line-dark);
+  }
+  .foot-logo{font-family:'Fraunces',serif; color:var(--paper); font-size:1.1rem; font-weight:600;}
+  .share{display:flex; gap:10px;}
+  .share a{
+    width:36px; height:36px; border-radius:50%;
+    border:1px solid var(--line-dark);
+    display:flex; align-items:center; justify-content:center;
+    text-decoration:none; color:var(--paper);
+    transition:border-color .2s ease, color .2s ease;
+  }
+  .share a:hover{border-color:var(--brass); color:var(--brass);}
+  .share svg{width:16px; height:16px; fill:currentColor;}
+  .foot-bottom{
+    padding:26px 0; display:flex; justify-content:space-between; flex-wrap:wrap; gap:12px;
+    font-family:'IBM Plex Mono',monospace; font-size:0.72rem; letter-spacing:0.04em;
+  }
+  .foot-bottom a{text-decoration:underline; text-underline-offset:3px;}
+
+  .toast{
+    display:none;
+    margin-top:12px;
+    font-family:'IBM Plex Mono',monospace;
+    font-size:0.78rem;
+    color:var(--brass);
+  }
+  .toast.show{display:block;}
+</style>
+</head>
+<body>
+
+<header>
+  <nav class="wrap">
+    <div class="logo">THE LAST <span>DATE</span></div>
+    <div class="navlinks">
+      <a href="#mission" data-i18n="nav_mission">Mission</a>
+      <a href="#how" data-i18n="nav_how">How It Works</a>
+      <a href="#manifest" data-i18n="nav_manifest">The Manifest</a>
+      <a href="#contact" data-i18n="nav_contact">Contact</a>
+      <a href="#join" class="btn" data-i18n="nav_apply">Apply</a>
+      <select id="lang-select" aria-label="Language">
+        <option value="en">EN</option>
+        <option value="es">ES</option>
+        <option value="fr">FR</option>
+        <option value="pt">PT</option>
+        <option value="ru">RU</option>
+        <option value="he">HE</option>
+      </select>
+    </div>
+  </nav>
+</header>
+
+<section class="hero">
+  <div class="wrap">
+    <div class="eyebrow mono" data-i18n="hero_eyebrow">A Nonprofit Matchmaking Initiative</div>
+    <h1 data-i18n="hero_h1">The last dating profile you'll ever have to write.</h1>
+    <p class="sub" data-i18n="hero_sub">We're replacing the swipe with a science. Scent, voice, DNA, handwriting, the print of your palate — fed into one algorithm built for a single outcome: a marriage, not a subscription.</p>
+    <div class="ctas">
+      <a href="#join" class="btn-primary" data-i18n="hero_cta_primary">Apply as a single</a>
+      <a href="#join" class="btn-secondary" data-i18n="hero_cta_secondary">We're married — count us in</a>
+    </div>
+    <div class="stampline mono">
+      <div><b>1</b><span data-i18n="stamp1"> match served per month</span></div>
+      <div><b>13</b><span data-i18n="stamp2"> data points per applicant</span></div>
+      <div><b>0</b><span data-i18n="stamp3"> ads, ever</span></div>
+      <div><b>1</b><span data-i18n="stamp4"> exit condition: marriage</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="mission" id="mission">
+  <div class="wrap mission-grid">
+    <div>
+      <div class="eyebrow mono" data-i18n="mission_eyebrow">Why we exist</div>
+      <h2 data-i18n="mission_h2">Apps got good at keeping you single.</h2>
+    </div>
+    <div class="mission-copy">
+      <p data-i18n="mission_p1">Every major dating platform is a business built on engagement, and a matched, married user is a churned user. The incentives are backwards. We built The Last Date as a nonprofit specifically so nobody on our team profits from you staying on the market longer than you need to.</p>
+      <p data-i18n="mission_p2">There's no browsing here, no endless catalog of profiles, no algorithm optimized for how long you stay logged in. We take you off the market from day one and hand you exactly one introduction a month, chosen by a matching model trained on data that a bio and five photos could never capture — how you sound, how you smell, what you taste, what you touch, what your hand looks like when you write, and what's actually in your genes.</p>
+      <p data-i18n="mission_p3">You keep receiving matches until one of two things happens: you get married, or you tell us to stop. That's the whole business model. There isn't another one.</p>
+    </div>
+  </div>
+</section>
+
+<section class="how" id="how">
+  <div class="wrap">
+    <div class="eyebrow mono" data-i18n="how_eyebrow">The process</div>
+    <h2 data-i18n="how_h2">From application to altar, in five stages.</h2>
+    <div class="steps">
+      <div class="step">
+        <span class="num">01</span>
+        <h3 data-i18n="step1_h">Apply</h3>
+        <p data-i18n="step1_p">Tell us who you are, who you're hoping to meet, and set a religious preference for matching if you have one. It's entirely up to you — and entirely respected.</p>
+      </div>
+      <div class="step">
+        <span class="num">02</span>
+        <h3 data-i18n="step2_h">We ship your kit</h3>
+        <p data-i18n="step2_p">A collection kit arrives at your door: swabs, sample vials, a voice prompt, and instructions. Nothing is processed until it's back in our lab.</p>
+      </div>
+      <div class="step">
+        <span class="num">03</span>
+        <h3 data-i18n="step3_h">We build your file</h3>
+        <p data-i18n="step3_p">Biometric samples, your portrait, your voice, and — with your consent — your social and listening history are folded into one compatibility profile.</p>
+      </div>
+      <div class="step">
+        <span class="num">04</span>
+        <h3 data-i18n="step4_h">One blind match</h3>
+        <p data-i18n="step4_p">Once a month, we introduce you to exactly one person. No photo first, no scrolling, no name to search. You meet the person, not the profile.</p>
+      </div>
+      <div class="step">
+        <span class="num">05</span>
+        <h3 data-i18n="step5_h">Repeat, or don't</h3>
+        <p data-i18n="step5_p">If it's not the one, you're eligible for another match next month. If it is, your file closes on your wedding day. That's success, by design.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="manifest" id="manifest">
+  <div class="wrap">
+    <div class="manifest-head">
+      <div class="eyebrow mono" data-i18n="manifest_eyebrow">The collection manifest</div>
+      <h2 data-i18n="manifest_h2">Thirteen inputs. One algorithm.</h2>
+      <p data-i18n="manifest_p">This is everything that goes into your compatibility file. Every sample is collected once, used only for matching, and never shown to another dater. Your match sees your face when you choose to meet them — nothing before that.</p>
+    </div>
+    <div class="cards">
+      <div class="card">
+        <div class="id mono"><span data-i18n="spec_word">Specimen</span> 01</div>
+        <h4 data-i18n="card1_h">Front &amp; side portrait</h4>
+        <p data-i18n="card1_p">Submitted only through the app, used for facial structure and symmetry mapping. Kept blind from every other dater until a match is made.</p>
+      </div>
+      <div class="card">
+        <div class="id mono"><span data-i18n="spec_word">Specimen</span> 02</div>
+        <h4 data-i18n="card2_h">Voice note</h4>
+        <p data-i18n="card2_p">A short recording read from a prompt in the app. Vocal tone, pitch and cadence feed a voice-compatibility model.</p>
+      </div>
+      <div class="card">
+        <div class="id mono"><span data-i18n="spec_word">Specimen</span> 03</div>
+        <h4 data-i18n="card3_h">Armpit swab</h4>
+        <p data-i18n="card3_p">A pheromone panel — the oldest attraction signal in the book, and one that a profile picture has never been able to replicate.</p>
+      </div>
+      <div class="card">
+        <div class="id mono"><span data-i18n="spec_word">Specimen</span> 04</div>
+        <h4 data-i18n="card4_h">Saliva sample</h4>
+        <p data-i18n="card4_p">A DNA panel used for genetic compatibility markers, including immune-system diversity long associated with attraction.</p>
+      </div>
+      <div class="card">
+        <div class="id mono"><span data-i18n="spec_word">Specimen</span> 05</div>
+        <h4 data-i18n="card5_h">Hair sample</h4>
+        <p data-i18n="card5_p">A small clipping, included in the same biometric panel as your saliva and nail samples.</p>
+      </div>
+      <div class="card">
+        <div class="id mono"><span data-i18n="spec_word">Specimen</span> 06</div>
+        <h4 data-i18n="card6_h">Nail clipping</h4>
+        <p data-i18n="card6_p">Part of the core biometric panel used alongside hair and saliva.</p>
+      </div>
+      <div class="card">
+        <div class="id mono"><span data-i18n="spec_word">Specimen</span> 07</div>
+        <h4 data-i18n="card7_h">Ear swab</h4>
+        <p data-i18n="card7_p">Collected as part of the full biometric kit.</p>
+      </div>
+      <div class="card">
+        <div class="id mono"><span data-i18n="spec_word">Specimen</span> 08</div>
+        <h4 data-i18n="card8_h">Nasal swab</h4>
+        <p data-i18n="card8_p">Collected as part of the full biometric kit.</p>
+      </div>
+      <div class="card">
+        <div class="id mono"><span data-i18n="spec_word">Specimen</span> 09</div>
+        <h4 data-i18n="card9_h">Handwriting sample</h4>
+        <p data-i18n="card9_p">A short paragraph, written by hand and photographed for the app. Stroke pressure, slant and spacing feed a graphological matching layer.</p>
+      </div>
+      <div class="card">
+        <div class="id mono"><span data-i18n="spec_word">Specimen</span> 10</div>
+        <h4 data-i18n="card10_h">Flavor profile</h4>
+        <p data-i18n="card10_p">A short tasting questionnaire mapping how you register bitter, sweet, umami, sour and spice — plus a few favorite dishes, to model palate compatibility.</p>
+      </div>
+      <div class="card">
+        <div class="id mono"><span data-i18n="spec_word">Specimen</span> 11</div>
+        <h4 data-i18n="card11_h">Touch &amp; texture profile</h4>
+        <p data-i18n="card11_p">A sensory questionnaire on preferred textures, pressure and warmth in everyday contact — used to model tactile compatibility ahead of any in-person meeting.</p>
+      </div>
+      <div class="card">
+        <div class="id mono"><span data-i18n="spec_word">Specimen</span> 12</div>
+        <h4 data-i18n="card12_h">Social &amp; sound feed</h4>
+        <p data-i18n="card12_p">With your consent, we read your public social activity and your music playlists to model taste, humor and rhythm.</p>
+      </div>
+      <div class="card">
+        <div class="id mono"><span data-i18n="spec_word">Specimen</span> 13</div>
+        <h4 data-i18n="card13_h">Religious preference</h4>
+        <p data-i18n="card13_p">Set entirely by you. We match within your stated preference, or across none at all, exactly as you tell us to.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="join" id="join">
+  <div class="wrap">
+    <div class="join-head">
+      <div class="eyebrow mono" data-i18n="join_eyebrow">Two ways in</div>
+      <h2 data-i18n="join_h2">Apply to be matched, or help us learn what matching looks like.</h2>
+      <p data-i18n="join_p">We run on two populations: daters looking for their person, and married couples who volunteer their data so the algorithm has real, verified compatibility to learn from.</p>
+    </div>
+
+    <div class="paths">
+      <div class="path">
+        <div class="tag mono" data-i18n="pathA_tag">Path A</div>
+        <h3 data-i18n="pathA_h">I'm single</h3>
+        <p class="desc" data-i18n="pathA_p">You'll get a kit in the mail, a place in the queue, and one blind introduction a month until you're married or you ask us to stop.</p>
+
+        <form action="https://formspree.io/f/xdarpaqk" method="POST" onsubmit="return handleSubmit(event,'single-toast')">
+          <input type="hidden" name="_subject" value="New Applicant — Single Path — The Last Date">
+          <input type="hidden" name="form_type" value="Single Applicant">
+          <div class="field">
+            <label data-i18n="f_full_name">Full name</label>
+            <input type="text" name="full_name" required>
+          </div>
+          <div class="row2">
+            <div class="field">
+              <label data-i18n="f_email">Email</label>
+              <input type="email" name="email" required>
+            </div>
+            <div class="field">
+              <label data-i18n="f_age">Age</label>
+              <input type="number" name="age" min="18" max="120" required>
+            </div>
+          </div>
+          <div class="row2">
+            <div class="field">
+              <label data-i18n="f_gender">Gender</label>
+              <input type="text" name="gender" required>
+            </div>
+            <div class="field">
+              <label data-i18n="f_looking_for">Looking for</label>
+              <select name="looking_for" required>
+                <option value="" disabled selected data-i18n="f_select_one">Select one</option>
+                <option value="Man" data-i18n="f_look_man">Man</option>
+                <option value="Woman" data-i18n="f_look_woman">Woman</option>
+                <option value="No preference" data-i18n="f_look_none">No preference</option>
+              </select>
+            </div>
+          </div>
+          <div class="field">
+            <label data-i18n="f_religious">Religious preference for matching</label>
+            <select name="religious_preference">
+              <option value="No preference" data-i18n="f_rel_none">No preference</option>
+              <option value="Match within my faith" data-i18n="f_rel_faith">Match within my faith</option>
+              <option value="Prefer not to say" data-i18n="f_rel_prefer_not">Prefer not to say</option>
+              <option value="Other — specified in notes" data-i18n="f_rel_other">Other — specified below</option>
+            </select>
+          </div>
+          <div class="field">
+            <label data-i18n="f_city">City / region</label>
+            <input type="text" name="city_region" required>
+          </div>
+          <div class="field">
+            <label data-i18n="f_about">A little about you</label>
+            <textarea name="about" data-i18n-placeholder="f_about_placeholder" placeholder="What are you like, and who are you hoping to meet?"></textarea>
+          </div>
+          <button type="submit" class="submit-btn" data-i18n="btn_single">Request my kit</button>
+          <div class="toast" id="single-toast" data-i18n="toast_single">Received — check your inbox for kit shipping details.</div>
+        </form>
+      </div>
+
+      <div class="path">
+        <div class="tag mono" data-i18n="pathB_tag">Path B</div>
+        <h3 data-i18n="pathB_h">We're happily married</h3>
+        <p class="desc" data-i18n="pathB_p">Your data — given voluntarily, by both of you — becomes a verified example of what a working match actually looks like.</p>
+
+        <div class="verify-note">
+          <b data-i18n="verify_label">How we verify a couple</b>
+          <span data-i18n="verify_p">You and your spouse each submit this form on your own, separately, with your wedding date and each other's full name. No certificates, no notarization — we simply activate a couple's file once both independent submissions agree. If they don't match, we reach out before anything is used.</span>
+        </div>
+
+        <form action="https://formspree.io/f/xdarpaqk" method="POST" onsubmit="return handleSubmit(event,'couple-toast')">
+          <input type="hidden" name="_subject" value="New Applicant — Verified Couple Program — The Last Date">
+          <input type="hidden" name="form_type" value="Verified Couple">
+          <div class="field">
+            <label data-i18n="f_your_name">Your full name</label>
+            <input type="text" name="your_name" required>
+          </div>
+          <div class="field">
+            <label data-i18n="f_email">Your email</label>
+            <input type="email" name="email" required>
+          </div>
+          <div class="row2">
+            <div class="field">
+              <label data-i18n="f_spouse_name">Spouse's full name</label>
+              <input type="text" name="spouse_name" required>
+            </div>
+            <div class="field">
+              <label data-i18n="f_wedding_date">Wedding date</label>
+              <input type="date" name="wedding_date" required>
+            </div>
+          </div>
+          <div class="row2">
+            <div class="field">
+              <label data-i18n="f_years_married">Years married</label>
+              <input type="number" name="years_married" min="0" required>
+            </div>
+            <div class="field">
+              <label data-i18n="f_city">City / region</label>
+              <input type="text" name="city_region" required>
+            </div>
+          </div>
+          <div class="field">
+            <label data-i18n="f_couple_notes">What do you wish you'd known about compatibility before your wedding?</label>
+            <textarea name="couple_notes"></textarea>
+          </div>
+          <div class="field-note" data-i18n="couple_field_note">Your spouse will need to submit this same form separately — we'll follow up with both of you once we have both sides.</div>
+          <button type="submit" class="submit-btn" data-i18n="btn_couple">Submit our data</button>
+          <div class="toast" id="couple-toast" data-i18n="toast_couple">Received — once your spouse submits their form too, we'll follow up with next steps.</div>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="contact" id="contact">
+  <div class="wrap contact-grid">
+    <div class="contact-copy">
+      <div class="eyebrow mono" data-i18n="contact_eyebrow">Get in touch</div>
+      <h2 data-i18n="contact_h2">Write to us.</h2>
+      <p data-i18n="contact_p">We keep the inbox behind this project private. Send a note below and a real person will read it and write back.</p>
+    </div>
+    <form class="contact-form" action="https://formspree.io/f/xdarpaqk" method="POST" onsubmit="return handleSubmit(event,'contact-toast')">
+      <input type="hidden" name="_subject" value="Contact Form — The Last Date">
+      <input type="hidden" name="form_type" value="Contact">
+      <div class="row2">
+        <div class="field">
+          <label data-i18n="f_name">Name</label>
+          <input type="text" name="name" required>
+        </div>
+        <div class="field">
+          <label data-i18n="f_email">Email</label>
+          <input type="email" name="email" required>
+        </div>
+      </div>
+      <div class="field">
+        <label data-i18n="f_message">Message</label>
+        <textarea name="message" required></textarea>
+      </div>
+      <button type="submit" class="submit-btn" data-i18n="btn_contact">Send message</button>
+      <div class="toast" id="contact-toast" data-i18n="toast_contact">Sent — thank you, we'll be in touch.</div>
+    </form>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-top">
+      <div class="foot-logo">THE LAST DATE</div>
+      <div class="share" id="share-row"></div>
+    </div>
+    <div class="foot-bottom">
+      <div><span>&copy; </span><span id="year"></span> <span data-i18n="footer_copyright">The Last Date. A nonprofit matchmaking initiative.</span></div>
+      <div><a href="#contact" data-i18n="footer_contact">Contact us</a></div>
+    </div>
+  </div>
+</footer>
+
+<script>
+  document.getElementById('year').textContent = new Date().getFullYear();
+
+  // ---------- Translations ----------
+  const translations = {
+    en: {
+      nav_mission:"Mission", nav_how:"How It Works", nav_manifest:"The Manifest", nav_contact:"Contact", nav_apply:"Apply",
+      hero_eyebrow:"A Nonprofit Matchmaking Initiative",
+      hero_h1:"The last dating profile you'll ever have to write.",
+      hero_sub:"We're replacing the swipe with a science. Scent, voice, DNA, handwriting, the print of your palate — fed into one algorithm built for a single outcome: a marriage, not a subscription.",
+      hero_cta_primary:"Apply as a single", hero_cta_secondary:"We're married — count us in",
+      stamp1:" match served per month", stamp2:" data points per applicant", stamp3:" ads, ever", stamp4:" exit condition: marriage",
+      mission_eyebrow:"Why we exist", mission_h2:"Apps got good at keeping you single.",
+      mission_p1:"Every major dating platform is a business built on engagement, and a matched, married user is a churned user. The incentives are backwards. We built The Last Date as a nonprofit specifically so nobody on our team profits from you staying on the market longer than you need to.",
+      mission_p2:"There's no browsing here, no endless catalog of profiles, no algorithm optimized for how long you stay logged in. We take you off the market from day one and hand you exactly one introduction a month, chosen by a matching model trained on data that a bio and five photos could never capture — how you sound, how you smell, what you taste, what you touch, what your hand looks like when you write, and what's actually in your genes.",
+      mission_p3:"You keep receiving matches until one of two things happens: you get married, or you tell us to stop. That's the whole business model. There isn't another one.",
+      how_eyebrow:"The process", how_h2:"From application to altar, in five stages.",
+      step1_h:"Apply", step1_p:"Tell us who you are, who you're hoping to meet, and set a religious preference for matching if you have one. It's entirely up to you — and entirely respected.",
+      step2_h:"We ship your kit", step2_p:"A collection kit arrives at your door: swabs, sample vials, a voice prompt, and instructions. Nothing is processed until it's back in our lab.",
+      step3_h:"We build your file", step3_p:"Biometric samples, your portrait, your voice, and — with your consent — your social and listening history are folded into one compatibility profile.",
+      step4_h:"One blind match", step4_p:"Once a month, we introduce you to exactly one person. No photo first, no scrolling, no name to search. You meet the person, not the profile.",
+      step5_h:"Repeat, or don't", step5_p:"If it's not the one, you're eligible for another match next month. If it is, your file closes on your wedding day. That's success, by design.",
+      manifest_eyebrow:"The collection manifest", manifest_h2:"Thirteen inputs. One algorithm.",
+      manifest_p:"This is everything that goes into your compatibility file. Every sample is collected once, used only for matching, and never shown to another dater. Your match sees your face when you choose to meet them — nothing before that.",
+      spec_word:"Specimen",
+      card1_h:"Front & side portrait", card1_p:"Submitted only through the app, used for facial structure and symmetry mapping. Kept blind from every other dater until a match is made.",
+      card2_h:"Voice note", card2_p:"A short recording read from a prompt in the app. Vocal tone, pitch and cadence feed a voice-compatibility model.",
+      card3_h:"Armpit swab", card3_p:"A pheromone panel — the oldest attraction signal in the book, and one that a profile picture has never been able to replicate.",
+      card4_h:"Saliva sample", card4_p:"A DNA panel used for genetic compatibility markers, including immune-system diversity long associated with attraction.",
+      card5_h:"Hair sample", card5_p:"A small clipping, included in the same biometric panel as your saliva and nail samples.",
+      card6_h:"Nail clipping", card6_p:"Part of the core biometric panel used alongside hair and saliva.",
+      card7_h:"Ear swab", card7_p:"Collected as part of the full biometric kit.",
+      card8_h:"Nasal swab", card8_p:"Collected as part of the full biometric kit.",
+      card9_h:"Handwriting sample", card9_p:"A short paragraph, written by hand and photographed for the app. Stroke pressure, slant and spacing feed a graphological matching layer.",
+      card10_h:"Flavor profile", card10_p:"A short tasting questionnaire mapping how you register bitter, sweet, umami, sour and spice — plus a few favorite dishes, to model palate compatibility.",
+      card11_h:"Touch & texture profile", card11_p:"A sensory questionnaire on preferred textures, pressure and warmth in everyday contact — used to model tactile compatibility ahead of any in-person meeting.",
+      card12_h:"Social & sound feed", card12_p:"With your consent, we read your public social activity and your music playlists to model taste, humor and rhythm.",
+      card13_h:"Religious preference", card13_p:"Set entirely by you. We match within your stated preference, or across none at all, exactly as you tell us to.",
+      join_eyebrow:"Two ways in", join_h2:"Apply to be matched, or help us learn what matching looks like.",
+      join_p:"We run on two populations: daters looking for their person, and married couples who volunteer their data so the algorithm has real, verified compatibility to learn from.",
+      pathA_tag:"Path A", pathA_h:"I'm single", pathA_p:"You'll get a kit in the mail, a place in the queue, and one blind introduction a month until you're married or you ask us to stop.",
+      pathB_tag:"Path B", pathB_h:"We're happily married", pathB_p:"Your data — given voluntarily, by both of you — becomes a verified example of what a working match actually looks like.",
+      verify_label:"How we verify a couple",
+      verify_p:"You and your spouse each submit this form on your own, separately, with your wedding date and each other's full name. No certificates, no notarization — we simply activate a couple's file once both independent submissions agree. If they don't match, we reach out before anything is used.",
+      f_full_name:"Full name", f_email:"Email", f_age:"Age", f_gender:"Gender", f_looking_for:"Looking for",
+      f_select_one:"Select one", f_look_man:"Man", f_look_woman:"Woman", f_look_none:"No preference",
+      f_religious:"Religious preference for matching", f_rel_none:"No preference", f_rel_faith:"Match within my faith", f_rel_prefer_not:"Prefer not to say", f_rel_other:"Other — specified below",
+      f_city:"City / region", f_about:"A little about you", f_about_placeholder:"What are you like, and who are you hoping to meet?",
+      btn_single:"Request my kit", toast_single:"Received — check your inbox for kit shipping details.",
+      f_your_name:"Your full name", f_spouse_name:"Spouse's full name", f_wedding_date:"Wedding date", f_years_married:"Years married",
+      f_couple_notes:"What do you wish you'd known about compatibility before your wedding?",
+      couple_field_note:"Your spouse will need to submit this same form separately — we'll follow up with both of you once we have both sides.",
+      btn_couple:"Submit our data", toast_couple:"Received — once your spouse submits their form too, we'll follow up with next steps.",
+      contact_eyebrow:"Get in touch", contact_h2:"Write to us.", contact_p:"We keep the inbox behind this project private. Send a note below and a real person will read it and write back.",
+      f_name:"Name", f_message:"Message", btn_contact:"Send message", toast_contact:"Sent — thank you, we'll be in touch.",
+      toast_error:"Something went wrong — please try again in a moment.",
+      footer_copyright:"The Last Date. A nonprofit matchmaking initiative.", footer_contact:"Contact us"
+    },
+    es: {
+      nav_mission:"Misión", nav_how:"Cómo funciona", nav_manifest:"El manifiesto", nav_contact:"Contacto", nav_apply:"Postular",
+      hero_eyebrow:"Una iniciativa de emparejamiento sin fines de lucro",
+      hero_h1:"El último perfil de citas que tendrás que escribir.",
+      hero_sub:"Reemplazamos el deslizar por una ciencia. Olor, voz, ADN, caligrafía, el gusto de tu paladar — todo alimenta un solo algoritmo construido para un único resultado: un matrimonio, no una suscripción.",
+      hero_cta_primary:"Postular como soltero/a", hero_cta_secondary:"Estamos casados — cuenten con nosotros",
+      stamp1:" match al mes", stamp2:" puntos de datos por solicitante", stamp3:" anuncios, jamás", stamp4:" condición de salida: matrimonio",
+      mission_eyebrow:"Por qué existimos", mission_h2:"Las apps se volvieron expertas en mantenerte soltero/a.",
+      mission_p1:"Toda gran plataforma de citas es un negocio construido sobre el compromiso del usuario, y un usuario emparejado y casado es un usuario perdido. Los incentivos están al revés. Creamos The Last Date como una organización sin fines de lucro precisamente para que nadie en nuestro equipo se beneficie de que sigas en el mercado más tiempo del necesario.",
+      mission_p2:"Aquí no hay para explorar perfiles sin fin, ni un algoritmo optimizado para que pases más tiempo conectado. Te sacamos del mercado desde el primer día y te damos exactamente una presentación al mes, elegida por un modelo entrenado con datos que una biografía y cinco fotos jamás podrían capturar: cómo suenas, a qué hueles, qué te gusta probar, qué te gusta tocar, cómo es tu letra al escribir, y qué hay realmente en tus genes.",
+      mission_p3:"Sigues recibiendo matches hasta que ocurra una de dos cosas: te casas, o nos pides que paremos. Ese es todo el modelo de negocio. No hay otro.",
+      how_eyebrow:"El proceso", how_h2:"De la solicitud al altar, en cinco etapas.",
+      step1_h:"Postula", step1_p:"Cuéntanos quién eres, a quién esperas conocer, y define una preferencia religiosa para el emparejamiento si la tienes. Es completamente tu decisión — y la respetamos por completo.",
+      step2_h:"Enviamos tu kit", step2_p:"Un kit de recolección llega a tu puerta: hisopos, viales de muestra, una grabación de voz e instrucciones. Nada se procesa hasta que vuelve a nuestro laboratorio.",
+      step3_h:"Construimos tu perfil", step3_p:"Tus muestras biométricas, tu retrato, tu voz y — con tu consentimiento — tu historial social y musical se integran en un solo perfil de compatibilidad.",
+      step4_h:"Un match a ciegas", step4_p:"Una vez al mes te presentamos exactamente a una persona. Sin fotos primero, sin desplazarte por perfiles, sin buscar un nombre. Conoces a la persona, no al perfil.",
+      step5_h:"Repite, o no", step5_p:"Si no es la persona indicada, eres elegible para otro match el próximo mes. Si lo es, tu expediente se cierra el día de tu boda. Ese es el éxito, por diseño.",
+      manifest_eyebrow:"El manifiesto de recolección", manifest_h2:"Trece muestras. Un solo algoritmo.",
+      manifest_p:"Esto es todo lo que forma tu perfil de compatibilidad. Cada muestra se recolecta una sola vez, se usa solo para el emparejamiento, y nunca se muestra a otra persona. Tu match ve tu rostro solo cuando decides conocerlo — nada antes de eso.",
+      spec_word:"Espécimen",
+      card1_h:"Retrato frontal y de perfil", card1_p:"Enviado únicamente a través de la app, se usa para mapear estructura facial y simetría. Se mantiene oculto a los demás hasta que se produce un match.",
+      card2_h:"Nota de voz", card2_p:"Una breve grabación a partir de un guion en la app. El tono, el tono vocal y el ritmo alimentan un modelo de compatibilidad de voz.",
+      card3_h:"Hisopo de axila", card3_p:"Un panel de feromonas — la señal de atracción más antigua que existe, algo que una foto de perfil nunca podrá replicar.",
+      card4_h:"Muestra de saliva", card4_p:"Un panel de ADN usado para marcadores de compatibilidad genética, incluida la diversidad del sistema inmunitario, largamente asociada a la atracción.",
+      card5_h:"Muestra de cabello", card5_p:"Un pequeño mechón, incluido en el mismo panel biométrico que tu saliva y tus uñas.",
+      card6_h:"Recorte de uña", card6_p:"Parte del panel biométrico central, junto con el cabello y la saliva.",
+      card7_h:"Hisopo de oído", card7_p:"Recolectado como parte del kit biométrico completo.",
+      card8_h:"Hisopo nasal", card8_p:"Recolectado como parte del kit biométrico completo.",
+      card9_h:"Muestra de caligrafía", card9_p:"Un breve párrafo escrito a mano y fotografiado para la app. La presión del trazo, la inclinación y el espaciado alimentan una capa de emparejamiento grafológico.",
+      card10_h:"Perfil de sabor", card10_p:"Un breve cuestionario de degustación que mapea cómo percibes lo amargo, dulce, umami, ácido y picante — además de tus platos favoritos, para modelar la compatibilidad de paladar.",
+      card11_h:"Perfil de tacto y textura", card11_p:"Un cuestionario sensorial sobre texturas, presión y calidez preferidas en el contacto cotidiano — usado para modelar la compatibilidad táctil antes de cualquier encuentro presencial.",
+      card12_h:"Redes sociales y música", card12_p:"Con tu consentimiento, leemos tu actividad pública en redes sociales y tus listas de reproducción para modelar gustos, humor y ritmo.",
+      card13_h:"Preferencia religiosa", card13_p:"Definida enteramente por ti. Emparejamos dentro de tu preferencia declarada, o sin ninguna restricción, tal como nos indiques.",
+      join_eyebrow:"Dos formas de participar", join_h2:"Postula para ser emparejado/a, o ayúdanos a entender cómo se ve un buen emparejamiento.",
+      join_p:"Trabajamos con dos poblaciones: personas solteras que buscan a su pareja, y parejas casadas que donan sus datos voluntariamente para que el algoritmo aprenda de compatibilidad real y verificada.",
+      pathA_tag:"Camino A", pathA_h:"Estoy soltero/a", pathA_p:"Recibirás un kit por correo, un lugar en la fila, y una presentación a ciegas al mes hasta que te cases o nos pidas que paremos.",
+      pathB_tag:"Camino B", pathB_h:"Somos un matrimonio feliz", pathB_p:"Sus datos — entregados voluntariamente por ambos — se convierten en un ejemplo verificado de cómo se ve un match que funciona.",
+      verify_label:"Cómo verificamos a una pareja",
+      verify_p:"Tú y tu cónyuge envían este formulario cada uno por su cuenta, por separado, con la fecha de su boda y el nombre completo del otro. Sin certificados, sin notarías — activamos el expediente de la pareja únicamente cuando ambos envíos coinciden. Si no coinciden, los contactamos antes de usar cualquier dato.",
+      f_full_name:"Nombre completo", f_email:"Correo electrónico", f_age:"Edad", f_gender:"Género", f_looking_for:"Buscas",
+      f_select_one:"Selecciona una opción", f_look_man:"Hombre", f_look_woman:"Mujer", f_look_none:"Sin preferencia",
+      f_religious:"Preferencia religiosa para el emparejamiento", f_rel_none:"Sin preferencia", f_rel_faith:"Emparejar dentro de mi fe", f_rel_prefer_not:"Prefiero no decir", f_rel_other:"Otra — especificada abajo",
+      f_city:"Ciudad / región", f_about:"Cuéntanos un poco sobre ti", f_about_placeholder:"¿Cómo eres, y a quién esperas conocer?",
+      btn_single:"Solicitar mi kit", toast_single:"Recibido — revisa tu correo para los detalles de envío del kit.",
+      f_your_name:"Tu nombre completo", f_spouse_name:"Nombre completo de tu cónyuge", f_wedding_date:"Fecha de la boda", f_years_married:"Años de casados",
+      f_couple_notes:"¿Qué te hubiera gustado saber sobre la compatibilidad antes de tu boda?",
+      couple_field_note:"Tu cónyuge deberá enviar este mismo formulario por separado — les daremos seguimiento a ambos una vez que tengamos las dos partes.",
+      btn_couple:"Enviar nuestros datos", toast_couple:"Recibido — en cuanto tu cónyuge también envíe su formulario, les contactaremos con los siguientes pasos.",
+      contact_eyebrow:"Ponte en contacto", contact_h2:"Escríbenos.", contact_p:"Mantenemos privada la bandeja de entrada detrás de este proyecto. Envía un mensaje abajo y una persona real lo leerá y te responderá.",
+      f_name:"Nombre", f_message:"Mensaje", btn_contact:"Enviar mensaje", toast_contact:"Enviado — gracias, nos pondremos en contacto.",
+      toast_error:"Algo salió mal — por favor intenta de nuevo en un momento.",
+      footer_copyright:"The Last Date. Una iniciativa de emparejamiento sin fines de lucro.", footer_contact:"Contáctanos"
+    },
+    fr: {
+      nav_mission:"Mission", nav_how:"Comment ça marche", nav_manifest:"Le manifeste", nav_contact:"Contact", nav_apply:"Postuler",
+      hero_eyebrow:"Une initiative de matchmaking à but non lucratif",
+      hero_h1:"Le dernier profil de rencontre que vous aurez à écrire.",
+      hero_sub:"Nous remplaçons le swipe par une science. Odeur, voix, ADN, écriture manuscrite, le goût de votre palais — tout alimente un seul algorithme conçu pour un seul résultat : un mariage, pas un abonnement.",
+      hero_cta_primary:"Postuler en tant que célibataire", hero_cta_secondary:"Nous sommes mariés — comptez sur nous",
+      stamp1:" match par mois", stamp2:" points de données par candidat", stamp3:" publicité, jamais", stamp4:" condition de sortie : le mariage",
+      mission_eyebrow:"Pourquoi nous existons", mission_h2:"Les applis sont devenues douées pour vous garder célibataire.",
+      mission_p1:"Chaque grande plateforme de rencontre est une entreprise construite sur l'engagement, et un utilisateur marié est un utilisateur perdu. Les incitations sont à l'envers. Nous avons créé The Last Date en tant qu'organisation à but non lucratif précisément pour qu'aucun membre de notre équipe ne profite du fait que vous restiez sur le marché plus longtemps que nécessaire.",
+      mission_p2:"Ici, pas de catalogue infini de profils à parcourir, pas d'algorithme optimisé pour vous garder connecté plus longtemps. Nous vous retirons du marché dès le premier jour et vous offrons exactement une présentation par mois, choisie par un modèle entraîné sur des données qu'une bio et cinq photos ne pourraient jamais capturer — votre voix, votre odeur, ce que vous aimez goûter, ce que vous aimez toucher, votre écriture manuscrite, et ce qu'il y a réellement dans vos gènes.",
+      mission_p3:"Vous continuez à recevoir des matchs jusqu'à ce que l'une de deux choses arrive : vous vous mariez, ou vous nous demandez d'arrêter. C'est tout le modèle économique. Il n'y en a pas d'autre.",
+      how_eyebrow:"Le processus", how_h2:"De la candidature à l'autel, en cinq étapes.",
+      step1_h:"Postulez", step1_p:"Dites-nous qui vous êtes, qui vous espérez rencontrer, et indiquez une préférence religieuse pour le matching si vous en avez une. C'est entièrement votre choix — et entièrement respecté.",
+      step2_h:"Nous envoyons votre kit", step2_p:"Un kit de collecte arrive chez vous : écouvillons, flacons d'échantillons, une invite vocale et des instructions. Rien n'est traité avant son retour dans notre laboratoire.",
+      step3_h:"Nous construisons votre dossier", step3_p:"Vos échantillons biométriques, votre portrait, votre voix et — avec votre consentement — votre historique social et musical sont intégrés dans un seul profil de compatibilité.",
+      step4_h:"Un match à l'aveugle", step4_p:"Une fois par mois, nous vous présentons exactement une personne. Pas de photo d'abord, pas de défilement, pas de nom à rechercher. Vous rencontrez la personne, pas le profil.",
+      step5_h:"On recommence, ou pas", step5_p:"Si ce n'est pas la bonne personne, vous êtes éligible à un autre match le mois suivant. Si c'est elle, votre dossier se ferme le jour de votre mariage. C'est le succès, par conception.",
+      manifest_eyebrow:"Le manifeste de collecte", manifest_h2:"Treize échantillons. Un seul algorithme.",
+      manifest_p:"Voici tout ce qui compose votre dossier de compatibilité. Chaque échantillon est collecté une seule fois, utilisé uniquement pour le matching, et jamais montré à un autre candidat. Votre match voit votre visage seulement lorsque vous choisissez de le rencontrer — rien avant cela.",
+      spec_word:"Spécimen",
+      card1_h:"Portrait de face et de profil", card1_p:"Soumis uniquement via l'appli, utilisé pour la cartographie de la structure et de la symétrie faciale. Gardé invisible des autres candidats jusqu'à un match.",
+      card2_h:"Note vocale", card2_p:"Un court enregistrement lu à partir d'une consigne dans l'appli. Le ton, la hauteur et le rythme vocal alimentent un modèle de compatibilité vocale.",
+      card3_h:"Écouvillon d'aisselle", card3_p:"Un panel de phéromones — le plus ancien signal d'attraction qui soit, et qu'une photo de profil n'a jamais pu reproduire.",
+      card4_h:"Échantillon de salive", card4_p:"Un panel ADN utilisé pour les marqueurs de compatibilité génétique, y compris la diversité du système immunitaire, longtemps associée à l'attraction.",
+      card5_h:"Échantillon de cheveux", card5_p:"Une petite mèche, incluse dans le même panel biométrique que votre salive et vos ongles.",
+      card6_h:"Rognure d'ongle", card6_p:"Fait partie du panel biométrique central, avec les cheveux et la salive.",
+      card7_h:"Écouvillon d'oreille", card7_p:"Collecté dans le cadre du kit biométrique complet.",
+      card8_h:"Écouvillon nasal", card8_p:"Collecté dans le cadre du kit biométrique complet.",
+      card9_h:"Échantillon d'écriture", card9_p:"Un court paragraphe, écrit à la main et photographié pour l'appli. La pression du trait, l'inclinaison et l'espacement alimentent une couche de matching graphologique.",
+      card10_h:"Profil gustatif", card10_p:"Un court questionnaire de dégustation qui cartographie comment vous percevez l'amer, le sucré, l'umami, l'acide et l'épicé — plus quelques plats favoris, pour modéliser la compatibilité du palais.",
+      card11_h:"Profil tactile et de texture", card11_p:"Un questionnaire sensoriel sur les textures, la pression et la chaleur préférées au contact quotidien — utilisé pour modéliser la compatibilité tactile avant toute rencontre en personne.",
+      card12_h:"Réseaux sociaux et musique", card12_p:"Avec votre consentement, nous lisons votre activité publique sur les réseaux sociaux et vos listes de lecture pour modéliser le goût, l'humour et le rythme.",
+      card13_h:"Préférence religieuse", card13_p:"Définie entièrement par vous. Nous vous mettons en relation selon votre préférence déclarée, ou sans aucune restriction, exactement comme vous nous le demandez.",
+      join_eyebrow:"Deux façons de participer", join_h2:"Postulez pour être mis en relation, ou aidez-nous à comprendre à quoi ressemble un bon match.",
+      join_p:"Nous fonctionnons avec deux populations : des célibataires en quête de leur personne, et des couples mariés qui donnent volontairement leurs données pour que l'algorithme apprenne d'une compatibilité réelle et vérifiée.",
+      pathA_tag:"Voie A", pathA_h:"Je suis célibataire", pathA_p:"Vous recevrez un kit par la poste, une place dans la file, et une présentation à l'aveugle par mois jusqu'à votre mariage ou jusqu'à ce que vous nous demandiez d'arrêter.",
+      pathB_tag:"Voie B", pathB_h:"Nous sommes heureux en mariage", pathB_p:"Vos données — données volontairement, par vous deux — deviennent un exemple vérifié de ce à quoi ressemble un match qui fonctionne.",
+      verify_label:"Comment nous vérifions un couple",
+      verify_p:"Vous et votre conjoint(e) soumettez chacun ce formulaire de votre côté, séparément, avec votre date de mariage et le nom complet de l'autre. Pas de certificat, pas de notarisation — nous activons le dossier du couple uniquement lorsque les deux soumissions indépendantes concordent. En cas de désaccord, nous vous contactons avant toute utilisation.",
+      f_full_name:"Nom complet", f_email:"E-mail", f_age:"Âge", f_gender:"Genre", f_looking_for:"Vous recherchez",
+      f_select_one:"Choisir une option", f_look_man:"Un homme", f_look_woman:"Une femme", f_look_none:"Sans préférence",
+      f_religious:"Préférence religieuse pour le matching", f_rel_none:"Sans préférence", f_rel_faith:"Matcher au sein de ma foi", f_rel_prefer_not:"Préfère ne pas dire", f_rel_other:"Autre — précisée ci-dessous",
+      f_city:"Ville / région", f_about:"Parlez-nous un peu de vous", f_about_placeholder:"Comment êtes-vous, et qui espérez-vous rencontrer ?",
+      btn_single:"Demander mon kit", toast_single:"Reçu — consultez votre boîte mail pour les détails d'expédition du kit.",
+      f_your_name:"Votre nom complet", f_spouse_name:"Nom complet de votre conjoint(e)", f_wedding_date:"Date du mariage", f_years_married:"Années de mariage",
+      f_couple_notes:"Qu'auriez-vous aimé savoir sur la compatibilité avant votre mariage ?",
+      couple_field_note:"Votre conjoint(e) devra soumettre ce même formulaire séparément — nous vous recontacterons tous les deux une fois les deux côtés reçus.",
+      btn_couple:"Envoyer nos données", toast_couple:"Reçu — dès que votre conjoint(e) aura aussi soumis son formulaire, nous vous recontacterons pour la suite.",
+      contact_eyebrow:"Contactez-nous", contact_h2:"Écrivez-nous.", contact_p:"Nous gardons privée la boîte mail derrière ce projet. Envoyez un message ci-dessous et une vraie personne le lira et vous répondra.",
+      f_name:"Nom", f_message:"Message", btn_contact:"Envoyer le message", toast_contact:"Envoyé — merci, nous vous recontacterons.",
+      toast_error:"Une erreur s'est produite — veuillez réessayer dans un instant.",
+      footer_copyright:"The Last Date. Une initiative de matchmaking à but non lucratif.", footer_contact:"Contactez-nous"
+    },
+    pt: {
+      nav_mission:"Missão", nav_how:"Como funciona", nav_manifest:"O manifesto", nav_contact:"Contato", nav_apply:"Inscrever-se",
+      hero_eyebrow:"Uma iniciativa de matchmaking sem fins lucrativos",
+      hero_h1:"O último perfil de namoro que você precisará escrever.",
+      hero_sub:"Estamos substituindo o deslizar por uma ciência. Cheiro, voz, DNA, caligrafia, o paladar do seu gosto — tudo alimenta um único algoritmo construído para um único resultado: um casamento, não uma assinatura.",
+      hero_cta_primary:"Inscrever-se como solteiro(a)", hero_cta_secondary:"Somos casados — contem conosco",
+      stamp1:" match por mês", stamp2:" pontos de dados por candidato", stamp3:" anúncios, nunca", stamp4:" condição de saída: casamento",
+      mission_eyebrow:"Por que existimos", mission_h2:"Os aplicativos ficaram bons em te manter solteiro(a).",
+      mission_p1:"Toda grande plataforma de namoro é um negócio construído sobre engajamento, e um usuário casado é um usuário perdido. Os incentivos estão invertidos. Criamos The Last Date como uma organização sem fins lucrativos justamente para que ninguém da nossa equipe lucre com você continuando no mercado mais tempo do que precisa.",
+      mission_p2:"Aqui não há um catálogo infinito de perfis para navegar, nem um algoritmo otimizado para te manter conectado por mais tempo. Nós te tiramos do mercado desde o primeiro dia e te damos exatamente uma apresentação por mês, escolhida por um modelo treinado com dados que uma bio e cinco fotos nunca poderiam capturar — como você soa, o que você gosta de provar, o que você gosta de tocar, como é sua letra ao escrever, e o que realmente está nos seus genes.",
+      mission_p3:"Você continua recebendo matches até que uma de duas coisas aconteça: você se casa, ou nos pede para parar. Esse é todo o modelo de negócio. Não existe outro.",
+      how_eyebrow:"O processo", how_h2:"Da inscrição ao altar, em cinco etapas.",
+      step1_h:"Inscreva-se", step1_p:"Conte quem você é, quem espera conhecer, e defina uma preferência religiosa para o matching, se tiver uma. A decisão é totalmente sua — e totalmente respeitada.",
+      step2_h:"Enviamos seu kit", step2_p:"Um kit de coleta chega à sua porta: swabs, frascos de amostra, uma gravação de voz e instruções. Nada é processado até voltar ao nosso laboratório.",
+      step3_h:"Construímos seu perfil", step3_p:"Suas amostras biométricas, seu retrato, sua voz e — com seu consentimento — seu histórico social e musical são reunidos em um único perfil de compatibilidade.",
+      step4_h:"Um match às cegas", step4_p:"Uma vez por mês, apresentamos exatamente uma pessoa a você. Sem foto primeiro, sem rolar perfis, sem buscar um nome. Você conhece a pessoa, não o perfil.",
+      step5_h:"Repita, ou não", step5_p:"Se não for a pessoa certa, você é elegível para outro match no mês seguinte. Se for, seu arquivo se fecha no dia do seu casamento. Esse é o sucesso, por design.",
+      manifest_eyebrow:"O manifesto de coleta", manifest_h2:"Treze amostras. Um único algoritmo.",
+      manifest_p:"Isto é tudo que compõe seu perfil de compatibilidade. Cada amostra é coletada uma única vez, usada apenas para o matching, e nunca mostrada a outro candidato. Seu match vê seu rosto apenas quando você decide conhecê-lo — nada antes disso.",
+      spec_word:"Espécime",
+      card1_h:"Retrato frontal e de perfil", card1_p:"Enviado apenas pelo aplicativo, usado para mapeamento de estrutura e simetria facial. Mantido oculto de todos os outros candidatos até que ocorra um match.",
+      card2_h:"Nota de voz", card2_p:"Uma breve gravação lida a partir de um roteiro no aplicativo. Tom, altura e cadência vocal alimentam um modelo de compatibilidade de voz.",
+      card3_h:"Swab de axila", card3_p:"Um painel de feromônios — o sinal de atração mais antigo que existe, e algo que uma foto de perfil nunca conseguiu replicar.",
+      card4_h:"Amostra de saliva", card4_p:"Um painel de DNA usado para marcadores de compatibilidade genética, incluindo diversidade do sistema imunológico, há muito associada à atração.",
+      card5_h:"Amostra de cabelo", card5_p:"Uma pequena mecha, incluída no mesmo painel biométrico da sua saliva e unhas.",
+      card6_h:"Recorte de unha", card6_p:"Parte do painel biométrico central, junto com cabelo e saliva.",
+      card7_h:"Swab de ouvido", card7_p:"Coletado como parte do kit biométrico completo.",
+      card8_h:"Swab nasal", card8_p:"Coletado como parte do kit biométrico completo.",
+      card9_h:"Amostra de caligrafia", card9_p:"Um breve parágrafo, escrito à mão e fotografado para o aplicativo. Pressão do traço, inclinação e espaçamento alimentam uma camada de matching grafológico.",
+      card10_h:"Perfil de sabor", card10_p:"Um breve questionário de degustação que mapeia como você percebe amargo, doce, umami, azedo e picante — além de pratos favoritos, para modelar a compatibilidade de paladar.",
+      card11_h:"Perfil de toque e textura", card11_p:"Um questionário sensorial sobre texturas, pressão e calor preferidos no contato cotidiano — usado para modelar compatibilidade tátil antes de qualquer encontro presencial.",
+      card12_h:"Redes sociais e música", card12_p:"Com seu consentimento, lemos sua atividade pública em redes sociais e suas playlists para modelar gosto, humor e ritmo.",
+      card13_h:"Preferência religiosa", card13_p:"Definida inteiramente por você. Fazemos o match dentro da preferência declarada, ou sem nenhuma restrição, exatamente como você nos disser.",
+      join_eyebrow:"Duas formas de participar", join_h2:"Inscreva-se para ser combinado(a), ou nos ajude a entender como é um bom match.",
+      join_p:"Trabalhamos com duas populações: solteiros(as) em busca de sua pessoa, e casais casados que doam seus dados voluntariamente para que o algoritmo aprenda com compatibilidade real e verificada.",
+      pathA_tag:"Caminho A", pathA_h:"Estou solteiro(a)", pathA_p:"Você receberá um kit pelo correio, um lugar na fila, e uma apresentação às cegas por mês até se casar ou nos pedir para parar.",
+      pathB_tag:"Caminho B", pathB_h:"Somos felizes no casamento", pathB_p:"Os dados de vocês — dados voluntariamente, por ambos — se tornam um exemplo verificado de como é um match que funciona.",
+      verify_label:"Como verificamos um casal",
+      verify_p:"Você e seu cônjuge enviam este formulário cada um por conta própria, separadamente, com a data do casamento e o nome completo um do outro. Sem certidões, sem cartório — ativamos o arquivo do casal apenas quando os dois envios independentes coincidem. Se não coincidirem, entramos em contato antes de usar qualquer dado.",
+      f_full_name:"Nome completo", f_email:"E-mail", f_age:"Idade", f_gender:"Gênero", f_looking_for:"Procurando",
+      f_select_one:"Selecione uma opção", f_look_man:"Homem", f_look_woman:"Mulher", f_look_none:"Sem preferência",
+      f_religious:"Preferência religiosa para o matching", f_rel_none:"Sem preferência", f_rel_faith:"Match dentro da minha fé", f_rel_prefer_not:"Prefiro não dizer", f_rel_other:"Outra — especificada abaixo",
+      f_city:"Cidade / região", f_about:"Um pouco sobre você", f_about_placeholder:"Como você é, e quem espera conhecer?",
+      btn_single:"Solicitar meu kit", toast_single:"Recebido — confira seu e-mail para os detalhes de envio do kit.",
+      f_your_name:"Seu nome completo", f_spouse_name:"Nome completo do cônjuge", f_wedding_date:"Data do casamento", f_years_married:"Anos de casados",
+      f_couple_notes:"O que você gostaria de saber sobre compatibilidade antes do seu casamento?",
+      couple_field_note:"Seu cônjuge precisará enviar este mesmo formulário separadamente — entraremos em contato com vocês dois assim que tivermos as duas partes.",
+      btn_couple:"Enviar nossos dados", toast_couple:"Recebido — assim que seu cônjuge também enviar o formulário, entraremos em contato com os próximos passos.",
+      contact_eyebrow:"Fale conosco", contact_h2:"Escreva para nós.", contact_p:"Mantemos privada a caixa de entrada por trás deste projeto. Envie uma mensagem abaixo e uma pessoa de verdade vai ler e responder.",
+      f_name:"Nome", f_message:"Mensagem", btn_contact:"Enviar mensagem", toast_contact:"Enviado — obrigado, entraremos em contato.",
+      toast_error:"Algo deu errado — tente novamente em instantes.",
+      footer_copyright:"The Last Date. Uma iniciativa de matchmaking sem fins lucrativos.", footer_contact:"Fale conosco"
+    },
+    ru: {
+      nav_mission:"Миссия", nav_how:"Как это работает", nav_manifest:"Манифест", nav_contact:"Контакты", nav_apply:"Подать заявку",
+      hero_eyebrow:"Некоммерческая инициатива по подбору пар",
+      hero_h1:"Последняя анкета знакомств, которую вам придётся написать.",
+      hero_sub:"Мы заменяем свайп наукой. Запах, голос, ДНК, почерк, вкус вашего нёба — всё это питает один алгоритм, созданный для единственного результата: брака, а не подписки.",
+      hero_cta_primary:"Подать заявку как одинокий человек", hero_cta_secondary:"Мы женаты/замужем — включите нас",
+      stamp1:" совпадение в месяц", stamp2:" точек данных на заявителя", stamp3:" реклама, никогда", stamp4:" условие выхода: брак",
+      mission_eyebrow:"Почему мы существуем", mission_h2:"Приложения научились удерживать вас одинокими.",
+      mission_p1:"Каждая крупная платформа знакомств — это бизнес, построенный на вовлечённости, а женатый пользователь — это потерянный пользователь. Стимулы устроены наоборот. Мы создали The Last Date как некоммерческую организацию именно для того, чтобы никто в нашей команде не наживался на том, что вы остаётесь на рынке дольше, чем нужно.",
+      mission_p2:"Здесь нет бесконечного каталога анкет для просмотра, нет алгоритма, оптимизированного под то, чтобы вы дольше оставались онлайн. Мы убираем вас с рынка с первого дня и даём ровно одно знакомство в месяц, выбранное моделью, обученной на данных, которые биография и пять фото никогда бы не смогли передать — как вы звучите, как пахнете, что любите пробовать, что любите на ощупь, как выглядит ваш почерк, и что на самом деле в ваших генах.",
+      mission_p3:"Вы продолжаете получать совпадения, пока не произойдёт одно из двух: вы вступите в брак, или попросите нас остановиться. Это вся бизнес-модель. Другой нет.",
+      how_eyebrow:"Процесс", how_h2:"От заявки до алтаря — в пять этапов.",
+      step1_h:"Подайте заявку", step1_p:"Расскажите нам, кто вы, кого надеетесь встретить, и укажите религиозные предпочтения для подбора, если они у вас есть. Решение полностью за вами — и оно полностью уважается.",
+      step2_h:"Мы отправляем ваш набор", step2_p:"Набор для сбора образцов приходит к вам домой: мазки, флаконы для образцов, голосовая подсказка и инструкции. Ничего не обрабатывается, пока не вернётся в нашу лабораторию.",
+      step3_h:"Мы создаём ваш профиль", step3_p:"Биометрические образцы, ваш портрет, голос и — с вашего согласия — история в соцсетях и музыке объединяются в единый профиль совместимости.",
+      step4_h:"Одно слепое совпадение", step4_p:"Раз в месяц мы знакомим вас ровно с одним человеком. Без фото сначала, без листания, без поиска по имени. Вы встречаете человека, а не анкету.",
+      step5_h:"Повторить — или нет", step5_p:"Если это не тот человек, вы получите право на новое совпадение в следующем месяце. Если это он, ваш профиль закрывается в день свадьбы. Это и есть успех — так задумано.",
+      manifest_eyebrow:"Манифест сбора образцов", manifest_h2:"Тринадцать входных данных. Один алгоритм.",
+      manifest_p:"Вот всё, что формирует ваш профиль совместимости. Каждый образец собирается один раз, используется только для подбора пары и никогда не показывается другим заявителям. Ваше совпадение увидит ваше лицо только тогда, когда вы решите встретиться — и ничего раньше этого.",
+      spec_word:"Образец",
+      card1_h:"Портрет анфас и в профиль", card1_p:"Отправляется только через приложение, используется для картирования структуры и симметрии лица. Скрыт от всех остальных заявителей до момента совпадения.",
+      card2_h:"Голосовая запись", card2_p:"Короткая запись по подсказке в приложении. Тон, высота и ритм голоса питают модель голосовой совместимости.",
+      card3_h:"Мазок из подмышки", card3_p:"Феромонная панель — самый древний сигнал влечения, который фотография профиля никогда не могла воспроизвести.",
+      card4_h:"Образец слюны", card4_p:"ДНК-панель для маркеров генетической совместимости, включая разнообразие иммунной системы, давно связываемое с влечением.",
+      card5_h:"Образец волос", card5_p:"Небольшая прядь, включённая в ту же биометрическую панель, что и слюна и ногти.",
+      card6_h:"Обрезок ногтя", card6_p:"Часть основной биометрической панели наряду с волосами и слюной.",
+      card7_h:"Мазок из уха", card7_p:"Собирается в рамках полного биометрического набора.",
+      card8_h:"Мазок из носа", card8_p:"Собирается в рамках полного биометрического набора.",
+      card9_h:"Образец почерка", card9_p:"Короткий абзац, написанный от руки и сфотографированный для приложения. Нажим, наклон и интервалы питают слой графологического подбора.",
+      card10_h:"Вкусовой профиль", card10_p:"Короткая дегустационная анкета о восприятии горького, сладкого, умами, кислого и острого — плюс несколько любимых блюд, для моделирования совместимости вкуса.",
+      card11_h:"Профиль осязания и текстуры", card11_p:"Сенсорная анкета о предпочитаемых текстурах, давлении и тепле при повседневном контакте — используется для моделирования тактильной совместимости до личной встречи.",
+      card12_h:"Соцсети и музыка", card12_p:"С вашего согласия мы анализируем вашу публичную активность в соцсетях и плейлисты, чтобы смоделировать вкус, чувство юмора и ритм.",
+      card13_h:"Религиозные предпочтения", card13_p:"Полностью определяются вами. Мы подбираем пару в рамках заявленных предпочтений или вовсе без ограничений — как вы нам скажете.",
+      join_eyebrow:"Два способа участия", join_h2:"Подайте заявку на подбор пары или помогите нам понять, как выглядит настоящая совместимость.",
+      join_p:"Мы работаем с двумя группами: одинокими людьми, ищущими свою пару, и женатыми парами, которые добровольно предоставляют свои данные, чтобы алгоритм учился на реальной, подтверждённой совместимости.",
+      pathA_tag:"Путь А", pathA_h:"Я одинок/одинока", pathA_p:"Вы получите набор по почте, место в очереди и одно слепое знакомство в месяц, пока не вступите в брак или не попросите нас остановиться.",
+      pathB_tag:"Путь Б", pathB_h:"Мы счастливы в браке", pathB_p:"Ваши данные — предоставленные добровольно вами обоими — становятся подтверждённым примером того, как выглядит работающая пара.",
+      verify_label:"Как мы подтверждаем пару",
+      verify_p:"Вы и ваш супруг/супруга подаёте эту форму каждый самостоятельно, отдельно, указывая дату свадьбы и полное имя друг друга. Никаких свидетельств, никакого нотариуса — мы активируем профиль пары только тогда, когда обе независимые заявки совпадают. Если они не совпадают, мы связываемся с вами прежде, чем что-либо использовать.",
+      f_full_name:"Полное имя", f_email:"Электронная почта", f_age:"Возраст", f_gender:"Пол", f_looking_for:"Ищу",
+      f_select_one:"Выберите вариант", f_look_man:"Мужчину", f_look_woman:"Женщину", f_look_none:"Без предпочтений",
+      f_religious:"Религиозные предпочтения для подбора", f_rel_none:"Без предпочтений", f_rel_faith:"Подбирать в рамках моей веры", f_rel_prefer_not:"Предпочитаю не указывать", f_rel_other:"Другое — указано ниже",
+      f_city:"Город / регион", f_about:"Немного о вас", f_about_placeholder:"Какой вы человек, и кого надеетесь встретить?",
+      btn_single:"Запросить мой набор", toast_single:"Получено — проверьте почту для деталей отправки набора.",
+      f_your_name:"Ваше полное имя", f_spouse_name:"Полное имя супруга/супруги", f_wedding_date:"Дата свадьбы", f_years_married:"Лет в браке",
+      f_couple_notes:"Что бы вы хотели знать о совместимости до своей свадьбы?",
+      couple_field_note:"Вашему супругу/супруге нужно будет подать эту же форму отдельно — мы свяжемся с вами обоими, когда получим обе стороны.",
+      btn_couple:"Отправить наши данные", toast_couple:"Получено — как только супруг/супруга тоже подаст форму, мы свяжемся с вами по поводу следующих шагов.",
+      contact_eyebrow:"Связаться с нами", contact_h2:"Напишите нам.", contact_p:"Мы храним почтовый ящик этого проекта в тайне. Отправьте сообщение ниже, и живой человек его прочитает и ответит.",
+      f_name:"Имя", f_message:"Сообщение", btn_contact:"Отправить сообщение", toast_contact:"Отправлено — спасибо, мы свяжемся с вами.",
+      toast_error:"Что-то пошло не так — попробуйте снова через момент.",
+      footer_copyright:"The Last Date. Некоммерческая инициатива по подбору пар.", footer_contact:"Связаться с нами"
+    },
+    he: {
+      nav_mission:"המשימה שלנו", nav_how:"איך זה עובד", nav_manifest:"המניפסט", nav_contact:"צור קשר", nav_apply:"הרשמה",
+      hero_eyebrow:"יוזמת שידוכים ללא מטרות רווח",
+      hero_h1:"פרופיל ההיכרויות האחרון שתצטרכו לכתוב אי פעם.",
+      hero_sub:"אנחנו מחליפים את ההחלקה במדע. ריח, קול, DNA, כתב יד, טעם החך שלכם — כל אלה מוזנים לתוך אלגוריתם אחד שנבנה לתוצאה אחת בלבד: נישואים, לא מנוי.",
+      hero_cta_primary:"הרשמה כרווק/ה", hero_cta_secondary:"אנחנו נשואים — ספרו עלינו",
+      stamp1:" התאמה אחת בחודש", stamp2:" נקודות מידע לכל נרשם", stamp3:" פרסומות, לעולם לא", stamp4:" תנאי יציאה: נישואים",
+      mission_eyebrow:"למה אנחנו קיימים", mission_h2:"האפליקציות נהיו טובות מדי בלהשאיר אתכם רווקים.",
+      mission_p1:"כל פלטפורמת היכרויות גדולה היא עסק שבנוי על מעורבות משתמשים, ומשתמש שנישא הוא משתמש שאבד. התמריצים הפוכים. הקמנו את The Last Date כעמותה בדיוק כדי שאף אחד בצוות שלנו לא ירוויח מכך שתישארו בשוק זמן ארוך מהנדרש.",
+      mission_p2:"אין כאן קטלוג אינסופי של פרופילים לגלול, ואין אלגוריתם שמותאם לכך שתישארו מחוברים כמה שיותר זמן. אנחנו מוציאים אתכם מהשוק מהיום הראשון ומעניקים לכם בדיוק היכרות אחת בחודש, שנבחרה על ידי מודל שהוכשר על נתונים שביוגרפיה וחמש תמונות לעולם לא היו יכולים ללכוד — איך אתם נשמעים, איך אתם מריחים, מה אתם אוהבים לטעום, מה אתם אוהבים לגעת בו, איך נראה כתב היד שלכם, ומה באמת נמצא בגנים שלכם.",
+      mission_p3:"אתם ממשיכים לקבל התאמות עד שאחד משני דברים קורה: אתם מתחתנים, או שאתם מבקשים מאיתנו להפסיק. זה כל מודל העסקים. אין אחר.",
+      how_eyebrow:"התהליך", how_h2:"מהרשמה עד לחופה, בחמישה שלבים.",
+      step1_h:"נרשמים", step1_p:"ספרו לנו מי אתם, את מי אתם מקווים לפגוש, וקבעו העדפה דתית להתאמה אם יש לכם. ההחלטה כולה שלכם — ומכובדת במלואה.",
+      step2_h:"אנחנו שולחים את הערכה שלכם", step2_p:"ערכת איסוף מגיעה עד הבית: מטושים, מבחנות דגימה, הקלטת קול והוראות. שום דבר לא מעובד עד שהוא חוזר למעבדה שלנו.",
+      step3_h:"אנחנו בונים את התיק שלכם", step3_p:"הדגימות הביומטריות, הדיוקן, הקול שלכם — ובהסכמתכם — היסטוריית הרשתות החברתיות והמוזיקה, כולם משולבים לפרופיל התאמה אחד.",
+      step4_h:"התאמה אחת עיוורת", step4_p:"פעם בחודש אנחנו מציגים בפניכם בדיוק אדם אחד. בלי תמונה קודם, בלי גלילה, בלי חיפוש שם. אתם פוגשים את האדם, לא את הפרופיל.",
+      step5_h:"שוב, או שלא", step5_p:"אם זה לא האחד/ת, תהיו זכאים להתאמה נוספת בחודש הבא. אם כן — התיק שלכם נסגר ביום החתונה. זו ההצלחה, מלכתחילה.",
+      manifest_eyebrow:"מניפסט האיסוף", manifest_h2:"שלוש עשרה דגימות. אלגוריתם אחד.",
+      manifest_p:"זה כל מה שנכנס לתיק ההתאמה שלכם. כל דגימה נאספת פעם אחת, משמשת אך ורק להתאמה, ולעולם לא מוצגת לנרשם אחר. ההתאמה שלכם רואה את פניכם רק כשאתם בוחרים להיפגש איתו — כלום לפני כן.",
+      spec_word:"דגימה",
+      card1_h:"דיוקן חזיתי וצדדי", card1_p:"נשלח רק דרך האפליקציה, משמש למיפוי מבנה וסימטריה של הפנים. נשאר סמוי מכל נרשם אחר עד שנוצרת התאמה.",
+      card2_h:"הקלטת קול", card2_p:"הקלטה קצרה לפי טקסט מונחה באפליקציה. גוון הקול, הגובה והקצב מזינים מודל התאמת קול.",
+      card3_h:"מטוש בית שחי", card3_p:"בדיקת פרומונים — אות המשיכה העתיק ביותר שקיים, ואחד שתמונת פרופיל מעולם לא הצליחה לשחזר.",
+      card4_h:"דגימת רוק", card4_p:"בדיקת DNA המשמשת לסמנים של התאמה גנטית, כולל גיוון מערכת החיסון, שקושר זה מכבר למשיכה.",
+      card5_h:"דגימת שיער", card5_p:"קווצה קטנה, הנכללת באותה בדיקה ביומטרית לצד הרוק והציפורניים.",
+      card6_h:"גזירת ציפורן", card6_p:"חלק מבדיקת הליבה הביומטרית לצד השיער והרוק.",
+      card7_h:"מטוש אוזן", card7_p:"נאסף כחלק מהערכה הביומטרית המלאה.",
+      card8_h:"מטוש אף", card8_p:"נאסף כחלק מהערכה הביומטרית המלאה.",
+      card9_h:"דגימת כתב יד", card9_p:"פסקה קצרה, כתובה ביד ומצולמת עבור האפליקציה. לחץ הקו, השיפוע והמרווחים מזינים שכבת התאמה גרפולוגית.",
+      card10_h:"פרופיל טעם", card10_p:"שאלון טעימה קצר הממפה כיצד אתם קולטים מר, מתוק, אומאמי, חמוץ וחריף — בתוספת כמה מאכלים אהובים, למידול התאמת חך.",
+      card11_h:"פרופיל מגע ומרקם", card11_p:"שאלון חושי על מרקמים, לחץ וחום מועדפים במגע יומיומי — משמש למידול התאמה מישושית עוד לפני כל מפגש פנים אל פנים.",
+      card12_h:"רשתות חברתיות ומוזיקה", card12_p:"בהסכמתכם, אנחנו קוראים את הפעילות הציבורית שלכם ברשתות החברתיות ואת רשימות ההשמעה שלכם כדי למדל טעם, הומור וקצב.",
+      card13_h:"העדפה דתית", card13_p:"נקבעת כולה על ידכם. אנחנו מתאימים בתוך ההעדפה שהצהרתם, או ללא כל הגבלה, בדיוק כפי שתגידו לנו.",
+      join_eyebrow:"שתי דרכים להצטרף", join_h2:"הירשמו כדי לקבל התאמה, או עזרו לנו להבין איך נראית התאמה אמיתית.",
+      join_p:"אנחנו פועלים עם שתי אוכלוסיות: רווקים המחפשים את בן/בת זוגם, וזוגות נשואים שתורמים את נתוניהם מרצון כדי שהאלגוריתם ילמד מהתאמה אמיתית ומאומתת.",
+      pathA_tag:"מסלול א׳", pathA_h:"אני רווק/ה", pathA_p:"תקבלו ערכה בדואר, מקום בתור, והיכרות עיוורת אחת בחודש עד שתתחתנו או תבקשו מאיתנו להפסיק.",
+      pathB_tag:"מסלול ב׳", pathB_h:"אנחנו זוג נשוי מאושר", pathB_p:"הנתונים שלכם — שניתנו מרצונכם החופשי, על ידי שניכם — הופכים לדוגמה מאומתת לאיך נראית התאמה שעובדת.",
+      verify_label:"איך אנחנו מאמתים זוג",
+      verify_p:"אתם ובן/בת הזוג שלכם ממלאים כל אחד את הטופס הזה בנפרד, עם תאריך החתונה והשם המלא של בן/בת הזוג. בלי תעודות, בלי נוטריון — אנחנו מפעילים את תיק הזוג רק כששני השליחות העצמאיות תואמות. אם הן לא תואמות, אנחנו פונים אליכם לפני שנעשה שימוש בכל נתון.",
+      f_full_name:"שם מלא", f_email:"אימייל", f_age:"גיל", f_gender:"מגדר", f_looking_for:"מחפש/ת",
+      f_select_one:"בחרו אפשרות", f_look_man:"גבר", f_look_woman:"אישה", f_look_none:"ללא העדפה",
+      f_religious:"העדפה דתית להתאמה", f_rel_none:"ללא העדפה", f_rel_faith:"התאמה בתוך הדת שלי", f_rel_prefer_not:"מעדיף/ה לא לומר", f_rel_other:"אחר — מפורט למטה",
+      f_city:"עיר / אזור", f_about:"קצת עליכם", f_about_placeholder:"איך אתם, ואת מי אתם מקווים לפגוש?",
+      btn_single:"בקשו את הערכה שלי", toast_single:"התקבל — בדקו את תיבת הדואר לפרטי משלוח הערכה.",
+      f_your_name:"השם המלא שלכם", f_spouse_name:"שם מלא של בן/בת הזוג", f_wedding_date:"תאריך החתונה", f_years_married:"שנות נישואים",
+      f_couple_notes:"מה הייתם רוצים לדעת על התאמה לפני החתונה שלכם?",
+      couple_field_note:"בן/בת הזוג שלכם יצטרכו למלא את אותו הטופס בנפרד — נחזור לשניכם ברגע שיתקבלו שני הצדדים.",
+      btn_couple:"שלחו את הנתונים שלנו", toast_couple:"התקבל — ברגע שגם בן/בת הזוג ישלחו את הטופס, נחזור אליכם עם הצעדים הבאים.",
+      contact_eyebrow:"צרו קשר", contact_h2:"כתבו לנו.", contact_p:"אנחנו שומרים על פרטיות תיבת הדואר מאחורי הפרויקט הזה. שלחו הודעה למטה ואדם אמיתי יקרא ויענה.",
+      f_name:"שם", f_message:"הודעה", btn_contact:"שליחת הודעה", toast_contact:"נשלח — תודה, ניצור קשר בקרוב.",
+      toast_error:"משהו השתבש — נסו שוב בעוד רגע.",
+      footer_copyright:"The Last Date. יוזמת שידוכים ללא מטרות רווח.", footer_contact:"צרו קשר"
+    }
+  };
+
+  const rtlLangs = ['he'];
+
+  function applyLanguage(lang){
+    const dict = translations[lang] || translations.en;
+    document.querySelectorAll('[data-i18n]').forEach(el => {
+      const key = el.getAttribute('data-i18n');
+      if(dict[key] !== undefined){
+        el.textContent = dict[key];
+      }
+    });
+    document.querySelectorAll('[data-i18n-placeholder]').forEach(el => {
+      const key = el.getAttribute('data-i18n-placeholder');
+      if(dict[key] !== undefined){
+        el.setAttribute('placeholder', dict[key]);
+      }
+    });
+    document.documentElement.lang = lang;
+    document.documentElement.dir = rtlLangs.includes(lang) ? 'rtl' : 'ltr';
+    try{ localStorage.setItem('tld-lang', lang); }catch(e){}
+    window.currentLang = lang;
+  }
+
+  const langSelect = document.getElementById('lang-select');
+  let initialLang = 'en';
+  try{
+    const saved = localStorage.getItem('tld-lang');
+    if(saved && translations[saved]) initialLang = saved;
+    else {
+      const browserLang = (navigator.language || 'en').slice(0,2);
+      if(translations[browserLang]) initialLang = browserLang;
+    }
+  }catch(e){}
+  langSelect.value = initialLang;
+  applyLanguage(initialLang);
+  langSelect.addEventListener('change', () => applyLanguage(langSelect.value));
+
+  // ---------- Form submission ----------
+  function handleSubmit(e, toastId){
+    e.preventDefault();
+    const form = e.target;
+    const data = new FormData(form);
+    const dict = translations[window.currentLang] || translations.en;
+    fetch(form.action, {
+      method: 'POST',
+      body: data,
+      headers: { 'Accept': 'application/json' }
+    }).then(res => {
+      const toast = document.getElementById(toastId);
+      if(res.ok){
+        toast.classList.add('show');
+        form.reset();
+      } else {
+        toast.textContent = dict.toast_error;
+        toast.classList.add('show');
+      }
+    }).catch(() => {
+      const toast = document.getElementById(toastId);
+      toast.textContent = dict.toast_error;
+      toast.classList.add('show');
+    });
+    return false;
+  }
+
+  // ---------- Social share buttons ----------
+  const pageUrl = encodeURIComponent(window.location.href || 'https://thelastdate.org');
+  const shareText = encodeURIComponent("The Last Date — a nonprofit ending the swipe, one blind match at a time.");
+  const shares = [
+    {
+      name: 'X',
+      url: `https://twitter.com/intent/tweet?text=${shareText}&url=${pageUrl}`,
+      svg: '<svg viewBox="0 0 24 24"><path d="M18.9 2H22l-7.6 8.7L23.3 22h-7.1l-5.6-7.3L4.2 22H1l8.2-9.3L.9 2H8l5 6.7L18.9 2Zm-1.2 18h1.9L7.4 4h-2l12.3 16Z"/></svg>'
+    },
+    {
+      name: 'Facebook',
+      url: `https://www.facebook.com/sharer/sharer.php?u=${pageUrl}`,
+      svg: '<svg viewBox="0 0 24 24"><path d="M13.5 22v-8.4h2.8l.4-3.3h-3.2V8.1c0-.96.27-1.6 1.65-1.6H17V3.5C16.7 3.46 15.7 3.37 14.5 3.37c-2.5 0-4.2 1.5-4.2 4.3v2.6H7.5v3.3h2.8V22h3.2Z"/></svg>'
+    },
+    {
+      name: 'WhatsApp',
+      url: `https://wa.me/?text=${shareText}%20${pageUrl}`,
+      svg: '<svg viewBox="0 0 24 24"><path d="M17.5 14.4c-.3-.15-1.77-.87-2.04-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.47-.89-.79-1.48-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.07-.15-.67-1.6-.92-2.2-.24-.58-.48-.5-.67-.5h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.22 3.08c.15.2 2.1 3.2 5.1 4.49.71.31 1.27.49 1.7.63.71.23 1.36.2 1.87.12.57-.08 1.77-.72 2.02-1.42.25-.7.25-1.3.17-1.42-.07-.13-.27-.2-.57-.35Z"/><path d="M12 2C6.5 2 2 6.5 2 12c0 1.9.5 3.6 1.4 5.1L2 22l5.05-1.32A9.9 9.9 0 0 0 12 22c5.5 0 10-4.5 10-10S17.5 2 12 2Zm0 18.1c-1.7 0-3.3-.46-4.7-1.27l-.34-.2-3 .78.8-2.93-.22-.3A8.07 8.07 0 0 1 3.9 12c0-4.47 3.63-8.1 8.1-8.1s8.1 3.63 8.1 8.1-3.63 8.1-8.1 8.1Z"/></svg>'
+    },
+    {
+      name: 'Email',
+      url: `mailto:?subject=${shareText}&body=${pageUrl}`,
+      svg: '<svg viewBox="0 0 24 24"><path d="M20 4H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2Zm0 4-8 5-8-5V6l8 5 8-5v2Z"/></svg>'
+    }
+  ];
+  const shareRow = document.getElementById('share-row');
+  shares.forEach(s => {
+    const a = document.createElement('a');
+    a.href = s.url;
+    a.target = '_blank';
+    a.rel = 'noopener noreferrer';
+    a.setAttribute('aria-label', 'Share on ' + s.name);
+    a.innerHTML = s.svg;
+    shareRow.appendChild(a);
+  });
+</script>
+</body>
+</html>
