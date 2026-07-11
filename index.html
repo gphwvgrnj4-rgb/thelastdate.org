@@ -1099,8 +1099,16 @@
     if(navigator.share){
       navigator.share({ title: document.title, text: decodeURIComponent(shareText), url: url }).catch(function(){});
     } else {
+      const igMsgs = {
+        en:"Link copied — open Instagram and paste it into your story, profile, or a message.",
+        es:"Enlace copiado — abre Instagram y pégalo en tu historia, perfil o un mensaje.",
+        fr:"Lien copié — ouvrez Instagram et collez-le dans votre story, votre profil ou un message.",
+        pt:"Link copiado — abra o Instagram e cole na sua story, no perfil ou em uma mensagem.",
+        ru:"Ссылка скопирована — откройте Instagram и вставьте её в историю, профиль или сообщение.",
+        he:"הקישור הועתק — פתחו את אינסטגרם והדביקו אותו בסטורי, בפרופיל או בהודעה."
+      };
       if(navigator.clipboard && navigator.clipboard.writeText){ navigator.clipboard.writeText(url).catch(function(){}); }
-      alert('Link copied — open Instagram and paste it into your story, profile, or a message.');
+      alert(igMsgs[window.currentLang] || igMsgs.en);
       window.open('https://www.instagram.com/', '_blank', 'noopener');
     }
   });
