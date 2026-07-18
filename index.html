@@ -280,6 +280,19 @@
   }
   .submit-btn:hover{background:var(--wax-light);}
   .field-note{font-size:0.78rem; color:rgba(237,232,222,0.45); margin-top:-4px;}
+  .consent-field{
+    display:flex;
+    align-items:flex-start;
+    gap:10px;
+    font-size:0.78rem;
+    line-height:1.45;
+    color:rgba(237,232,222,0.7);
+  }
+  .consent-field input{
+    width:auto;
+    margin-top:3px;
+    accent-color:var(--wax);
+  }
 
   /* CONTACT */
   .contact{background:var(--paper);}
@@ -559,6 +572,10 @@
             <label data-i18n="f_about">A little about you</label>
             <textarea name="about" data-i18n-placeholder="f_about_placeholder" placeholder="What are you like, and who are you hoping to meet?"></textarea>
           </div>
+          <label class="consent-field">
+            <input type="checkbox" name="biometric_consent" value="yes" required>
+            <span data-i18n="f_biometric_consent">I confirm I am 18 or older and consent to The Last Date using my application, profile answers, and kit data, including biometric and genetic samples if I continue, for matching under its privacy terms.</span>
+          </label>
           <button type="submit" class="submit-btn" data-i18n="btn_single">Request my kit</button>
           <div class="toast" id="single-toast" data-i18n="toast_single">Received — check your inbox for kit shipping details.</div>
         </form>
@@ -609,6 +626,10 @@
             <label data-i18n="f_couple_notes">What do you wish you'd known about compatibility before your wedding?</label>
             <textarea name="couple_notes"></textarea>
           </div>
+          <label class="consent-field">
+            <input type="checkbox" name="biometric_consent" value="yes" required>
+            <span data-i18n="f_biometric_consent">I confirm I am 18 or older and consent to The Last Date using my application, profile answers, and kit data, including biometric and genetic samples if I continue, for matching under its privacy terms.</span>
+          </label>
           <div class="field-note" data-i18n="couple_field_note">Your spouse will need to submit this same form separately — we'll follow up with both of you once we have both sides.</div>
           <button type="submit" class="submit-btn" data-i18n="btn_couple">Submit our data</button>
           <div class="toast" id="couple-toast" data-i18n="toast_couple">Received — once your spouse submits their form too, we'll follow up with next steps.</div>
@@ -709,6 +730,7 @@
       f_select_one:"Select one", f_look_man:"Man", f_look_woman:"Woman", f_look_none:"No preference",
       f_religious:"Religious preference for matching", f_rel_none:"No preference", f_rel_faith:"Match within my faith", f_rel_prefer_not:"Prefer not to say", f_rel_other:"Other — specified below",
       f_city:"City / region", f_about:"A little about you", f_about_placeholder:"What are you like, and who are you hoping to meet?",
+      f_biometric_consent:"I confirm I am 18 or older and consent to The Last Date using my application, profile answers, and kit data, including biometric and genetic samples if I continue, for matching under its privacy terms.",
       btn_single:"Request my kit", toast_single:"Received — check your inbox for kit shipping details.",
       f_your_name:"Your full name", f_spouse_name:"Spouse's full name", f_wedding_date:"Wedding date", f_years_married:"Years married",
       f_couple_notes:"What do you wish you'd known about compatibility before your wedding?",
@@ -762,6 +784,7 @@
       f_select_one:"Selecciona una opción", f_look_man:"Hombre", f_look_woman:"Mujer", f_look_none:"Sin preferencia",
       f_religious:"Preferencia religiosa para el emparejamiento", f_rel_none:"Sin preferencia", f_rel_faith:"Emparejar dentro de mi fe", f_rel_prefer_not:"Prefiero no decir", f_rel_other:"Otra — especificada abajo",
       f_city:"Ciudad / región", f_about:"Cuéntanos un poco sobre ti", f_about_placeholder:"¿Cómo eres, y a quién esperas conocer?",
+      f_biometric_consent:"Confirmo que tengo 18 años o más y doy mi consentimiento para que The Last Date use mi solicitud, respuestas de perfil y datos del kit, incluidas muestras biométricas y genéticas si continúo, para el emparejamiento según sus términos de privacidad.",
       btn_single:"Solicitar mi kit", toast_single:"Recibido — revisa tu correo para los detalles de envío del kit.",
       f_your_name:"Tu nombre completo", f_spouse_name:"Nombre completo de tu cónyuge", f_wedding_date:"Fecha de la boda", f_years_married:"Años de casados",
       f_couple_notes:"¿Qué te hubiera gustado saber sobre la compatibilidad antes de tu boda?",
@@ -815,6 +838,7 @@
       f_select_one:"Choisir une option", f_look_man:"Un homme", f_look_woman:"Une femme", f_look_none:"Sans préférence",
       f_religious:"Préférence religieuse pour le matching", f_rel_none:"Sans préférence", f_rel_faith:"Matcher au sein de ma foi", f_rel_prefer_not:"Préfère ne pas dire", f_rel_other:"Autre — précisée ci-dessous",
       f_city:"Ville / région", f_about:"Parlez-nous un peu de vous", f_about_placeholder:"Comment êtes-vous, et qui espérez-vous rencontrer ?",
+      f_biometric_consent:"Je confirme avoir 18 ans ou plus et consens à ce que The Last Date utilise ma candidature, mes réponses de profil et les données du kit, y compris les échantillons biométriques et génétiques si je continue, pour le matching selon ses conditions de confidentialité.",
       btn_single:"Demander mon kit", toast_single:"Reçu — consultez votre boîte mail pour les détails d'expédition du kit.",
       f_your_name:"Votre nom complet", f_spouse_name:"Nom complet de votre conjoint(e)", f_wedding_date:"Date du mariage", f_years_married:"Années de mariage",
       f_couple_notes:"Qu'auriez-vous aimé savoir sur la compatibilité avant votre mariage ?",
@@ -868,6 +892,7 @@
       f_select_one:"Selecione uma opção", f_look_man:"Homem", f_look_woman:"Mulher", f_look_none:"Sem preferência",
       f_religious:"Preferência religiosa para o matching", f_rel_none:"Sem preferência", f_rel_faith:"Match dentro da minha fé", f_rel_prefer_not:"Prefiro não dizer", f_rel_other:"Outra — especificada abaixo",
       f_city:"Cidade / região", f_about:"Um pouco sobre você", f_about_placeholder:"Como você é, e quem espera conhecer?",
+      f_biometric_consent:"Confirmo que tenho 18 anos ou mais e consinto que The Last Date use minha inscrição, respostas de perfil e dados do kit, incluindo amostras biométricas e genéticas se eu continuar, para o matching conforme seus termos de privacidade.",
       btn_single:"Solicitar meu kit", toast_single:"Recebido — confira seu e-mail para os detalhes de envio do kit.",
       f_your_name:"Seu nome completo", f_spouse_name:"Nome completo do cônjuge", f_wedding_date:"Data do casamento", f_years_married:"Anos de casados",
       f_couple_notes:"O que você gostaria de saber sobre compatibilidade antes do seu casamento?",
@@ -921,6 +946,7 @@
       f_select_one:"Выберите вариант", f_look_man:"Мужчину", f_look_woman:"Женщину", f_look_none:"Без предпочтений",
       f_religious:"Религиозные предпочтения для подбора", f_rel_none:"Без предпочтений", f_rel_faith:"Подбирать в рамках моей веры", f_rel_prefer_not:"Предпочитаю не указывать", f_rel_other:"Другое — указано ниже",
       f_city:"Город / регион", f_about:"Немного о вас", f_about_placeholder:"Какой вы человек, и кого надеетесь встретить?",
+      f_biometric_consent:"Я подтверждаю, что мне 18 лет или больше, и соглашаюсь, чтобы The Last Date использовал(а) мою заявку, ответы профиля и данные набора, включая биометрические и генетические образцы, если я продолжу, для подбора пары согласно условиям конфиденциальности.",
       btn_single:"Запросить мой набор", toast_single:"Получено — проверьте почту для деталей отправки набора.",
       f_your_name:"Ваше полное имя", f_spouse_name:"Полное имя супруга/супруги", f_wedding_date:"Дата свадьбы", f_years_married:"Лет в браке",
       f_couple_notes:"Что бы вы хотели знать о совместимости до своей свадьбы?",
@@ -974,6 +1000,7 @@
       f_select_one:"בחרו אפשרות", f_look_man:"גבר", f_look_woman:"אישה", f_look_none:"ללא העדפה",
       f_religious:"העדפה דתית להתאמה", f_rel_none:"ללא העדפה", f_rel_faith:"התאמה בתוך הדת שלי", f_rel_prefer_not:"מעדיף/ה לא לומר", f_rel_other:"אחר — מפורט למטה",
       f_city:"עיר / אזור", f_about:"קצת עליכם", f_about_placeholder:"איך אתם, ואת מי אתם מקווים לפגוש?",
+      f_biometric_consent:"אני מאשר/ת שאני בן/בת 18 ומעלה ומסכים/ה ש-The Last Date ישתמש בבקשה שלי, בתשובות הפרופיל ובנתוני הערכה, כולל דגימות ביומטריות וגנטיות אם אמשיך, לצורך התאמה לפי תנאי הפרטיות שלו.",
       btn_single:"בקשו את הערכה שלי", toast_single:"התקבל — בדקו את תיבת הדואר לפרטי משלוח הערכה.",
       f_your_name:"השם המלא שלכם", f_spouse_name:"שם מלא של בן/בת הזוג", f_wedding_date:"תאריך החתונה", f_years_married:"שנות נישואים",
       f_couple_notes:"מה הייתם רוצים לדעת על התאמה לפני החתונה שלכם?",
