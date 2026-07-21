@@ -1028,13 +1028,18 @@
     const form = e.target;
     const data = new FormData(form);
     const dict = translations[window.currentLang] || translations.en;
+    const toast = document.getElementById(toastId);
+    const successKey = toast ? toast.getAttribute('data-i18n') : '';
+    if(toast){
+      toast.classList.remove('show');
+    }
     fetch(form.action, {
       method: 'POST',
       body: data,
       headers: { 'Accept': 'application/json' }
     }).then(res => {
-      const toast = document.getElementById(toastId);
       if(res.ok){
+        toast.textContent = dict[successKey] || translations.en[successKey] || toast.textContent;
         toast.classList.add('show');
         form.reset();
       } else {
@@ -1042,7 +1047,6 @@
         toast.classList.add('show');
       }
     }).catch(() => {
-      const toast = document.getElementById(toastId);
       toast.textContent = dict.toast_error;
       toast.classList.add('show');
     });
