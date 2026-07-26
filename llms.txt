@@ -1,0 +1,11 @@
+# The Last Date
+
+> A nonprofit matchmaking initiative that replaces the swipe with a science: one blind, data-matched introduction a month until you marry. Not a subscription, no ads, no browsing.
+
+## What it is
+- Nonprofit; the only exit condition is marriage.
+- One blind match per month, chosen by a model trained on ~13 data points (scent, voice, DNA, handwriting, palate and more).
+- No profiles to browse, no engagement-optimized feed.
+
+## Contact
+- Site: https://thelastdate.org/
